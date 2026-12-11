@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "The shared policy -- the schedule and why it stays, automerge with platformAutomerge off, majors",
+    "waiting -- comes from guhilling/conventions. This file adds only this repository's own managers."
+  ],
+  "extends": [
+    "github>guhilling/conventions#v2.3.0"
+  ],
+  "packageRules": [
+    {
+      "description": "A new version of the shared preset waits for a human, even as a minor: it changes this repository's Renovate policy, which no check here exercises (guhilling/ai-assisted-todolist#456).",
+      "matchManagers": ["renovate-config"],
+      "automerge": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The tag of conventions that .claude/settings.json pins the Claude Code plugin to. A marketplace source in Claude Code settings is no dependency file any built-in manager reads.",
+      "managerFilePatterns": [
+        "/^\\.claude/settings\\.json$/"
+      ],
+      "matchStrings": [
+        "\"repo\":\\s*\"(?<depName>guhilling/conventions)\",\\s*\"ref\":\\s*\"(?<currentValue>v[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-tags"
+    }
+  ]
+}

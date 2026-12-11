@@ -1,0 +1,31 @@
+# Releases and how a site installs them
+
+A release is a lightweight tag `vX.Y.Z` on `main`, without a GitHub Release; the `release-tags`
+ruleset keeps a tag from moving or being deleted. A fix is a patch, a new colour, role or theme a
+minor, and anything a site has to change for (a renamed or removed colour, role or export) a major.
+
+## Installing
+
+The repository is public, so a site installs a tag straight from GitHub, without a token and
+without a package registry:
+
+```sh
+npm install github:guhilling/design#v0.1.0
+```
+
+which writes `"@guhilling/design": "github:guhilling/design#v0.1.0"` into `package.json`; the
+lockfile records the commit. Renovate's npm manager sees the tag and opens the pull request that
+moves a site to the next one, under the shared policy (majors wait for Gunnar).
+
+npm installs a whole repository, never a subfolder, which is why `package.json` sits at the root
+and `files` keeps the package to what the sites use. Generated files are committed, so nothing
+builds on install; `test_package.py` holds both.
+
+## What the package exports
+
+| Import | File |
+| --- | --- |
+| `@guhilling/design/palette.css` | the colours as custom properties, `--palette-<name>` |
+| `@guhilling/design/palette.json` | the same as data, for generators such as hilling.it's backdrops |
+
+`themes.css` joins them with #3.

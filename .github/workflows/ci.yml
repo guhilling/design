@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  palette:
+    name: palette
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: palette.css, the swatches and the table are what palette.json says
+        run: python3 -m unittest discover -s palette -p 'test_*.py' -v
+
+  package:
+    name: package
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every export exists and is in the package; nothing builds on install
+        run: python3 -m unittest test_package -v
+      - name: What npm would install
+        run: npm pack --dry-run
+
+  check-doc-references:
+    name: check-doc-references
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: guhilling/conventions/check-doc-references@5e39b17e236828edef8b96a73d0a50af0e7529be # v2.3.0
+
+  renovate-config:
+    name: renovate-config
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: The Renovate configuration is valid
+        run: npx -y --package renovate@latest -- renovate-config-validator --strict .github/renovate.json

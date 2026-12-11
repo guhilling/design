@@ -1,0 +1,69 @@
+# Architecture: palette, roles, themes
+
+> **Status (2026-12-11):** only the palette exists so far. The rest of this page is the plan,
+> tracked by the epic [#1](https://github.com/guhilling/design/issues/1); each part says which
+> issue builds it. Update the page in the same pull request that builds a part.
+
+The goal: hilling.it and TaskFest switch colour themes the way they switch between light and dark
+today, and no theme can reach a site with text that is too faint to read.
+
+## Three layers
+
+| Layer | File | Says | Who reads it |
+| --- | --- | --- | --- |
+| Palette | `palette/palette.json` | every colour, as **steps of a hue** | the generator |
+| Roles | `roles.json` | which **step** each role takes, per scheme: `accent` → `strong` (light), `light` (dark) | the generator |
+| Themes | `themes/<name>.json` | which **hue** fills each group of roles: `accent` → blue | the generator |
+
+The generator writes `themes.css`: one `[data-theme="<name>"]` block per theme and scheme,
+setting the roles as custom properties. A site imports that file and uses only the roles, in its
+CSS and in its inline SVGs (`class="accent"`, `var(--accent)`); its own roles (hilling.it's pill,
+band, `--ill-accent`) it derives from the shared ones. `<html data-theme data-scheme>` picks the
+theme and the scheme, both set before the first paint, as the scheme is today.
+
+A theme is light **and** dark: today's colours become the theme `hilling`, and the header's switch
+keeps switching the scheme within whatever theme is active.
+
+## Steps: a contract, not a look
+
+A role names a step, never a colour, so every step means the same in every hue: the same
+luminance, and with it the same contrast. A theme that uses only steps meets the floors by
+construction, whichever hue it picks. The target for the new palette (#10):
+
+| Step | Luminance (WCAG) | Contract | For |
+| --- | --- | --- | --- |
+| 1 tint | ~0.85 | | tinted surfaces on light pages |
+| 2 light | ~0.62 | ≥ 12:1 on black, ≥ 3:1 on step 4 | accent on dark pages; the accent inside a box in step 4 |
+| 3 soft | ~0.36 | ≥ 8:1 on black | decoration; fills with black text |
+| 4 strong | ~0.13 | ≥ 6:1 on white, white text on it | accent and links on light pages, buttons |
+| 5 deep | ~0.05 | | tinted surfaces on dark pages |
+| 6 night | ~0.015 | | the dark page's tint |
+
+The hue comes from OKLCH; each step is solved for WCAG luminance, so that equal steps mean equal
+contrast. **The logo's colours are anchors**: they are taken exactly (they are printed on business
+cards), and a test holds that they still meet their step's contract. Logo blue is a `strong`, logo
+green and the logo's orange are `soft`.
+
+Yellow follows from the contract: no bright yellow reaches 4.5:1 on white, so its `strong` comes
+out as a dark ochre. Bright yellow lives in steps 1 to 3, on dark pages or with black text.
+
+## The contrast check
+
+`pairs.json` lists which role is drawn on which, and its floor: WCAG's 4.5:1 for text, 3:1 for
+lines, shapes and a form field's edge. CI computes every pair for every theme and scheme and fails
+below a floor. One more kind of rule besides contrast: roles that must **differ**, such as
+`error` and `accent` (a red theme would otherwise show errors in the brand colour). The pairs come
+from the tables in hilling-it-website's
+[colour page](https://github.com/guhilling/hilling-it-website/blob/main/doc/colours.md).
+
+## How a site gets it
+
+As an npm git dependency on a tag, see [releases.md](releases.md). Nothing is loaded at run time:
+the build bakes the themes into the site's CSS.
+
+## What does not follow a theme
+
+- Other people's logos keep their colours (Kubernetes, Tux, Red Hat, …).
+- Files a browser loads by itself: the favicon and the touch icon stay the logo's.
+- hilling.it's backdrops are SVG files with fixed colours; they are drawn per theme (#7).
+- The `theme-color` meta tag is set by the same script that sets `data-theme` (#8).
