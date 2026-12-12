@@ -12,7 +12,7 @@ class ContrastTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.palette, cls.roles, cls.logo, cls.themes = generate.load()
+        cls.palette, cls.roles, cls.logo, cls.themes = generate.load(contrast_must_pass=False)
         cls.pairs = contrast.load()
 
     def bad(self, scheme, **roles):
@@ -28,6 +28,7 @@ class ContrastTest(unittest.TestCase):
 
     def test_a_ratio_just_below_its_floor_is_not_shown_as_the_floor(self):
         self.assertEqual(contrast.shown(4.47, 4.5), "4.47")
+        self.assertEqual(contrast.shown(4.496, 4.5), "4.49")
         self.assertEqual(contrast.shown(4.47), "4.5")
         self.assertEqual(contrast.shown(6.04, 4.5), "6.0")
 
@@ -48,10 +49,21 @@ class ContrastTest(unittest.TestCase):
 
     def test_an_error_in_the_accents_hue_fails(self):
         problems = self.bad("light", accent="red", on_accent="white", link="red")
-        self.assertIn("bad, light: error and accent are both Red: an error must not look like "
-                      "the brand's accent", problems)
-        self.assertIn("bad, light: error and link are both Red: an error must not look like a link",
-                      problems)
+        self.assertIn("bad, light: error and accent are 0° apart in hue, under 30°: an error must "
+                      "not look like the brand's accent", problems)
+        self.assertIn("bad, light: error and link are 0° apart in hue, under 30°: an error must not "
+                      "look like a link", problems)
+
+    def test_an_error_close_to_the_accents_hue_fails_across_a_group_boundary(self):
+        # The dark orange is "Orange" and the red "Red" in the palette's overview, 19° apart.
+        problems = self.bad("light", accent="logo-dot-dark", on_accent="white")
+        self.assertIn("bad, light: error and accent are 19° apart in hue, under 30°: an error must "
+                      "not look like the brand's accent", problems)
+
+    def test_hue_distance(self):
+        self.assertEqual(contrast.hue_distance("#ffffff", "#656565"), 0)
+        self.assertEqual(contrast.hue_distance("#ffffff", "#b42318"), 180)
+        self.assertEqual(round(contrast.hue_distance("#b42318", "#0067a6")), 161)
 
     def test_an_exempt_pair_does_not_fail(self):
         self.assertEqual(self.bad("light", surface="white", border="white"), [])
@@ -89,6 +101,15 @@ class ContrastTest(unittest.TestCase):
         self.assertEqual(contrast.check_pairs(pairs, self.roles),
                          ["pairs.json: the exemption band-gap on background needs a reason and "
                           "who decided it"])
+
+    def test_a_malformed_entry_is_refused_with_a_message(self):
+        pairs = copy.deepcopy(self.pairs)
+        pairs["pairs"].append({"front": "text", "back": "band"})
+        pairs["differ"].append({"roles": ["error"], "reason": "r"})
+        self.assertEqual(contrast.check_pairs(pairs, self.roles), [
+            "pairs.json: a pair needs front, back and floor: {'front': 'text', 'back': 'band'}",
+            "pairs.json: a differ rule needs two roles and a reason: {'roles': ['error'], 'reason': 'r'}",
+        ])
 
     def test_the_repositorys_pairs_json_is_sound(self):
         self.assertEqual(contrast.check_pairs(self.pairs, self.roles), [])

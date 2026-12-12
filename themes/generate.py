@@ -31,8 +31,9 @@ DEFAULT = "hilling"
 LOGO = "logo"
 
 
-def load():
-    """The palette, the roles, the logo and the themes, the default first; checked."""
+def load(contrast_must_pass=True):
+    """The palette, the roles, the logo and the themes, the default first; checked. Without
+    contrast_must_pass, a theme below a floor still loads, so that its ratios can be shown."""
     palette = json.loads(PALETTE.read_text())
     roles = json.loads((HERE / "roles.json").read_text())
     logo = json.loads((HERE / "logo.json").read_text())
@@ -41,7 +42,9 @@ def load():
     themes = {name: json.loads((HERE / f"{name}{SUFFIX}").read_text()) for name in names}
     check(palette, roles, logo, themes)
     pairs = contrast.load()
-    problems = contrast.check_pairs(pairs, roles) + contrast.problems(palette, pairs, logo, themes)
+    problems = contrast.check_pairs(pairs, roles)
+    if not problems and contrast_must_pass:
+        problems = contrast.problems(palette, pairs, logo, themes)
     if problems:
         raise ValueError("\n".join(problems))
     return palette, roles, logo, themes

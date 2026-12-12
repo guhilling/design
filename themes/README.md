@@ -168,4 +168,6 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `surface` on `background` | exempt: the quiet grey of code blocks, which no text or control depends on (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.1:1 | 1.8:1 |
 | `border` on `background` | exempt: the quiet grey of lines and frames; a form field's edge, which must be seen, is text-muted (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.1:1 | 1.8:1 |
 | `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 1.4:1 | 1.4:1 |
+| `logo-it` on `logo-tld` | exempt: ".it" in the logo: the logo's own colours, printed on business cards, never change (#6) (proposed by Claude 2026-12-13, for Gunnar to confirm (#4)) | none | 2.6:1 | 2.6:1 |
+| `nav-pill` on `background` | exempt: the header's grey pill and round buttons: what they hold (text, icons) has its own floor against the pill (proposed by Claude 2026-12-13, for Gunnar to confirm (#4)) | none | 1.1:1 | 18.8:1 |
 <!-- themes:end -->

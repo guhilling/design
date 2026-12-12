@@ -69,7 +69,7 @@ class ThemesTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.palette, cls.roles, cls.logo, cls.themes = generate.load()
+        cls.palette, cls.roles, cls.logo, cls.themes = generate.load(contrast_must_pass=False)
 
     def test_the_css_is_current(self):
         self.assertEqual(generate.css(self.palette, self.logo, self.themes),
