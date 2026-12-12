@@ -9,12 +9,16 @@ theme on `<html>`:
 <html data-theme="hilling">
 ```
 
-Without `data-theme` the theme is `hilling`. The scheme comes from the visitor's system, as
-`@media (prefers-color-scheme: dark)`; hilling.it's PostCSS plugin adds its switch to that, as it
-does for the site's own rules.
+Where `data-theme` is missing, empty or names no theme, the theme is `hilling`. The scheme is the
+visitor's system's (`@media (prefers-color-scheme: dark)`) unless `data-scheme="light"` or
+`data-scheme="dark"` on `<html>` says otherwise, which is what a scheme switch sets. Every selector
+is in `:where()`, so a site's own rule for a role wins over the theme, whatever the order of the
+stylesheets.
 
-- [`roles.json`](roles.json): the roles, by group, and what each is for.
-- [`hilling.json`](hilling.json): the theme `hilling`, what hilling.it shows today.
+- [`roles.json`](roles.json): the roles, by group, and what each is for; a site's CSS names them
+  `--color-<role>`.
+- [`hilling.theme.json`](hilling.theme.json): the theme `hilling`, what hilling.it shows today.
+  A new theme is another `<name>.theme.json`.
 - [`logo.json`](logo.json): the logo's roles, the same in every theme, as its colours are printed
   (decided in [#6](https://github.com/guhilling/design/issues/6)).
 - [`generate.py`](generate.py) writes `themes.css` and the tables below; `test_generate.py` fails
@@ -51,7 +55,7 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `--color-logo-tld` | the box behind ".it" | ![#7eae2a](../palette/swatches/logo-green.svg) `logo-green` | ![#7eae2a](../palette/swatches/logo-green.svg) `logo-green` |
 | `--color-logo-it` | ".it" in its box | ![#ffffff](../palette/swatches/white.svg) `white` | ![#ffffff](../palette/swatches/white.svg) `white` |
 | `--color-logo-dot` | the dot; black where "hilling" is light | ![#f28b4b](../palette/swatches/logo-dot.svg) `logo-dot` | ![#000000](../palette/swatches/black.svg) `black` |
-| `--color-logo-dot-dark` | the dot on a dark band, whatever the page's scheme | ![#000000](../palette/swatches/black.svg) `black` | ![#000000](../palette/swatches/black.svg) `black` |
+| `--color-logo-dot-on-dark` | the dot on a dark band, whatever the page's scheme | ![#000000](../palette/swatches/black.svg) `black` | ![#000000](../palette/swatches/black.svg) `black` |
 
 ### The theme hilling
 

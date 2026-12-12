@@ -14,18 +14,19 @@ today, and no theme can reach a site with text that is too faint to read.
 | Layer | File | Says | Who reads it |
 | --- | --- | --- | --- |
 | Palette | `palette/palette.json` | every colour, as **steps of a hue** | the generator |
-| Roles | `themes/roles.json` | which **step** each role takes, per scheme: `accent` → `strong` (light), `light` (dark) | the generator |
-| Themes | `themes/<name>.json` | which **hue** fills each group of roles: `accent` → blue | the generator |
+| Roles | `themes/roles.json` | the roles, by group; with #10 also which **step** each takes, per scheme: `accent` → `strong` (light), `light` (dark) | the generator |
+| Themes | `themes/<name>.theme.json` | which **hue** fills each group of roles: `accent` → blue | the generator |
 
-The generator writes `themes.css`: one `:root[data-theme='<name>']` block per theme and scheme,
-setting the roles as custom properties, `--color-<role>`. A site imports that file and uses only
+The generator writes `themes.css`: one block per theme and scheme, setting the roles as custom
+properties, `--color-<role>`; every selector is in `:where()`, so a site's own rule wins. A site imports that file and uses only
 the roles, in its CSS and in its inline SVGs (`var(--color-accent)`); what is its own (hilling.it's
 `--ill-accent`) it derives from them. `<html data-theme data-scheme>` picks the theme and the
-scheme, both set before the first paint, as the scheme is today; without `data-theme` the theme is
-`hilling`.
+scheme, both set before the first paint, as the scheme is today. `hilling` is on `:root`, so a
+missing, empty or unknown `data-theme` still gets every role; without `data-scheme` the scheme is
+the system's.
 
 **What exists (#3)** is the last two layers in one: `themes/roles.json` names the roles by group,
-and a theme, `themes/hilling.json`, gives each role a palette colour for each scheme. The step in
+and a theme, `themes/hilling.theme.json`, gives each role a palette colour for each scheme. The step in
 between comes with the new palette (#10), whose hues all have the same steps; then a theme names
 hues and `roles.json` the steps. The role names come from hilling.it's custom properties. A box,
 which shows the other scheme (hilling.it's cards), has roles of its own, `box-*`, which the site

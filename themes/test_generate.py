@@ -61,14 +61,15 @@ LOGO = {
     "logo-tld": ("#7eae2a", "#7eae2a"),
     "logo-it": ("#ffffff", "#ffffff"),
     "logo-dot": ("#f28b4b", "#000000"),
-    "logo-dot-dark": ("#000000", "#000000"),
+    "logo-dot-on-dark": ("#000000", "#000000"),
 }
 
 
 class ThemesTest(unittest.TestCase):
 
-    def setUp(self):
-        self.palette, self.roles, self.logo, self.themes = generate.load()
+    @classmethod
+    def setUpClass(cls):
+        cls.palette, cls.roles, cls.logo, cls.themes = generate.load()
 
     def test_the_css_is_current(self):
         self.assertEqual(generate.css(self.palette, self.logo, self.themes),
@@ -101,27 +102,53 @@ class ThemesTest(unittest.TestCase):
 
     def test_the_logo_fills_its_roles_in_both_schemes(self):
         self.assertEqual(list(self.logo["light"]), list(self.logo["dark"]))
-        self.assertEqual(list(self.logo["light"]), list(self.roles["logo"]))
+        self.assertEqual(list(self.logo["light"]), list(self.roles["logo"]["roles"]))
 
     def test_a_role_missing_from_a_theme_is_refused(self):
-        roles = {"page": {"text": "text", "background": "the page"}}
+        roles = {"page": {"title": "The page", "roles": {"text": "text", "background": "the page"}}}
         theme = {"light": {"text": "black"}, "dark": {"text": "white", "background": "black"}}
-        with self.assertRaisesRegex(ValueError, r"plain, light: missing background"):
-            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"plain": theme})
+        with self.assertRaisesRegex(ValueError, r"hilling, light: missing background"):
+            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"hilling": theme})
 
     def test_a_role_the_roles_do_not_know_is_refused(self):
-        roles = {"page": {"text": "text"}}
+        roles = {"page": {"title": "The page", "roles": {"text": "text"}}}
         theme = {"light": {"text": "black", "txet": "black"}, "dark": {"text": "white"}}
-        with self.assertRaisesRegex(ValueError, r"plain, light: unknown txet"):
-            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"plain": theme})
+        with self.assertRaisesRegex(ValueError, r"hilling, light: unknown txet"):
+            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"hilling": theme})
 
     def test_a_colour_not_in_the_palette_is_refused(self):
-        roles = {"page": {"text": "text"}}
+        roles = {"page": {"title": "The page", "roles": {"text": "text"}}}
         theme = {"light": {"text": "black"}, "dark": {"text": "#ffffff"}}
-        with self.assertRaisesRegex(ValueError, r"plain, dark: text is #ffffff, not a palette colour"):
-            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"plain": theme})
+        with self.assertRaisesRegex(ValueError, r"hilling, dark: text is #ffffff, not a palette colour"):
+            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"hilling": theme})
 
-    def test_the_css_sets_each_theme_light_and_dark_hilling_also_without_a_theme(self):
+    def test_a_theme_without_a_scheme_is_refused(self):
+        roles = {"page": {"title": "The page", "roles": {"text": "text"}}}
+        theme = {"light": {"text": "black"}, "drak": {"text": "white"}}
+        with self.assertRaisesRegex(ValueError, r"hilling: no dark scheme"):
+            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"hilling": theme})
+
+    def test_themes_without_the_default_are_refused(self):
+        roles = {"page": {"title": "The page", "roles": {"text": "text"}}}
+        theme = {"light": {"text": "black"}, "dark": {"text": "white"}}
+        with self.assertRaisesRegex(ValueError, r"no theme hilling"):
+            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"snow": theme})
+
+    def test_a_group_without_a_title_is_refused(self):
+        roles = {"page": {"roles": {"text": "text"}}}
+        theme = {"light": {"text": "black"}, "dark": {"text": "white"}}
+        with self.assertRaisesRegex(ValueError, r"group page has no title"):
+            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"hilling": theme})
+
+    def test_a_readme_without_the_markers_is_refused(self):
+        with self.assertRaisesRegex(ValueError, r"<!-- themes:start -->"):
+            generate.readme(self.palette, self.roles, self.logo, self.themes, "# Themes\n")
+
+    def test_the_css_sets_each_theme_light_and_dark_hilling_wherever_no_other_applies(self):
+        # Every selector in :where(), so that a site's own rule wins over a theme. hilling on
+        # :root, so that a missing, empty or unknown data-theme still gets every role; the
+        # themes after it override it. Dark by the system unless data-scheme says light, and by
+        # data-scheme="dark" whatever the system says.
         palette = {"white": "#ffffff", "black": "#000000"}
         logo = {"light": {"logo-dot": "black"}, "dark": {"logo-dot": "white"}}
         themes = {
@@ -132,38 +159,48 @@ class ThemesTest(unittest.TestCase):
 /* Generated by themes/generate.py from palette/palette.json and themes/*.json; change those. */
 
 /* The logo, the same in every theme. */
-:root {
+:where(:root) {
   --color-logo-dot: #000000; /* black */
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :where(:root:not([data-scheme='light'])) {
     --color-logo-dot: #ffffff; /* white */
   }
 }
 
-/* hilling, also where no theme is set. */
-:root:not([data-theme]),
-:root[data-theme='hilling'] {
+:where(:root[data-scheme='dark']) {
+  --color-logo-dot: #ffffff; /* white */
+}
+
+/* hilling, also where data-theme names no theme. */
+:where(:root) {
   --color-text: #000000; /* black */
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]),
-  :root[data-theme='hilling'] {
+  :where(:root:not([data-scheme='light'])) {
     --color-text: #ffffff; /* white */
   }
 }
 
+:where(:root[data-scheme='dark']) {
+  --color-text: #ffffff; /* white */
+}
+
 /* snow */
-:root[data-theme='snow'] {
+:where(:root[data-theme='snow']) {
   --color-text: #ffffff; /* white */
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-theme='snow'] {
+  :where(:root[data-theme='snow']:not([data-scheme='light'])) {
     --color-text: #000000; /* black */
   }
+}
+
+:where(:root[data-theme='snow'][data-scheme='dark']) {
+  --color-text: #000000; /* black */
 }
 """)
 

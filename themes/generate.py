@@ -1,11 +1,17 @@
 """Writes themes.css and the tables in README.md from the themes: python3 themes/generate.py
 
-roles.json names the roles a site colours with, by group, and what each is for. Each other
-themes/<name>.json is a theme: for the light and the dark scheme, the palette colour each role
-takes; logo.json is the logo's, the same in every theme. themes.css sets them as custom
-properties, --color-<role>, one block for each theme and scheme; hilling is also the theme where
-<html> sets none. test_generate.py fails when either file is stale, and when a theme misses a
-role or names a colour the palette does not have.
+roles.json names the roles a site colours with, by group, and what each is for. Each
+themes/<name>.theme.json is a theme: for the light and the dark scheme, the palette colour each
+role takes; logo.json is the logo's, the same in every theme. themes.css sets them as custom
+properties, --color-<role>, one block for each theme and scheme. test_generate.py fails when
+either file is stale, and when a theme misses a role or names a colour the palette does not have.
+
+How themes.css selects (test_generate.py shows a whole example):
+- Every selector is in :where(), so a site's own rule wins over a theme, whatever the order.
+- hilling sits on :root, so a page whose data-theme is missing, empty or names no theme still
+  gets every role; each other theme comes after it, and overrides it where data-theme names it.
+- Dark is the system's (@media (prefers-color-scheme: dark)) unless data-scheme="light" says
+  otherwise, and data-scheme="dark" is dark whatever the system says.
 """
 import json
 import pathlib
@@ -13,6 +19,7 @@ import pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 PALETTE = HERE.parent / "palette" / "palette.json"
 SWATCHES = "../palette/swatches"
+SUFFIX = ".theme.json"
 START = "<!-- themes:start -->"
 END = "<!-- themes:end -->"
 
@@ -20,41 +27,38 @@ SCHEMES = ("light", "dark")
 DEFAULT = "hilling"
 LOGO = "logo"
 
-# The groups' headings in the tables, in roles.json's order.
-GROUPS = {
-    "logo": "The logo",
-    "page": "The page",
-    "frame": "Frames",
-    "box": "Boxes, in the other scheme",
-    "nav": "The navigation",
-    "band": "The band and the footer",
-}
-
 
 def load():
     """The palette, the roles, the logo and the themes, the default first; checked."""
     palette = json.loads(PALETTE.read_text())
     roles = json.loads((HERE / "roles.json").read_text())
     logo = json.loads((HERE / "logo.json").read_text())
-    names = sorted(path.stem for path in HERE.glob("*.json") if path.stem not in ("roles", LOGO))
+    names = sorted(path.name.removesuffix(SUFFIX) for path in HERE.glob(f"*{SUFFIX}"))
     names.sort(key=lambda name: name != DEFAULT)
-    themes = {name: json.loads((HERE / f"{name}.json").read_text()) for name in names}
+    themes = {name: json.loads((HERE / f"{name}{SUFFIX}").read_text()) for name in names}
     check(palette, roles, logo, themes)
     return palette, roles, logo, themes
 
 
 def role_names(roles):
     """The roles a theme fills, in roles.json's order: all but the logo's."""
-    return [role for group, members in roles.items() if group != LOGO for role in members]
+    return [role for group, members in roles.items() if group != LOGO for role in members["roles"]]
 
 
 def check(palette, roles, logo, themes):
-    """Refuses a missing or unknown role, and a colour that is not the palette's."""
-    problems = []
-    for name, theme, expected in [(LOGO, logo, list(roles.get(LOGO, {})))] + [
+    """Refuses a missing or unknown role or scheme, a colour that is not the palette's, a group
+    without a title, and themes without the default."""
+    problems = [f"group {group} has no title" for group, members in roles.items()
+                if "title" not in members]
+    if DEFAULT not in themes:
+        problems.append(f"no theme {DEFAULT}, which a page without a theme gets")
+    logo_roles = list(roles.get(LOGO, {}).get("roles", {}))
+    for name, theme, expected in [(LOGO, logo, logo_roles)] + [
             (name, theme, role_names(roles)) for name, theme in themes.items()]:
+        problems += [f"{name}: no {scheme} scheme" for scheme in SCHEMES if scheme not in theme]
+        problems += [f"{name}: unknown scheme {scheme}" for scheme in theme if scheme not in SCHEMES]
         for scheme in SCHEMES:
-            given = theme[scheme]
+            given = theme.get(scheme, {})
             where = f"{name}, {scheme}"
             problems += [f"{where}: missing {role}" for role in expected if role not in given]
             problems += [f"{where}: unknown {role}" for role in given if role not in expected]
@@ -69,33 +73,31 @@ def values(palette, scheme):
     return {role: palette[colour] for role, colour in scheme.items()}
 
 
-def block(selectors, palette, scheme, indent=""):
-    lines = [f"{indent}{selector}" for selector in selectors]
-    lines[-1] += " {"
-    lines += [f"{indent}  --color-{role}: {palette[colour]}; /* {colour} */"
-              for role, colour in scheme.items()]
-    return lines + [f"{indent}}}"]
+def block(selector, palette, scheme, indent=""):
+    return ([f"{indent}:where({selector}) {{"]
+            + [f"{indent}  --color-{role}: {palette[colour]}; /* {colour} */"
+               for role, colour in scheme.items()]
+            + [f"{indent}}}"])
 
 
-def schemes(comment, selectors, palette, theme):
-    """A comment, the light block, and the dark one inside its media query."""
-    return ([f"/* {comment} */"] + block(selectors, palette, theme["light"]) + [
-        "", "@media (prefers-color-scheme: dark) {"]
-        + block(selectors, palette, theme["dark"], "  ") + ["}"])
+def schemes(comment, root, palette, theme):
+    """A comment, the light block, the dark one by the system, and the dark one by choice."""
+    return ([f"/* {comment} */"] + block(root, palette, theme["light"])
+            + ["", "@media (prefers-color-scheme: dark) {"]
+            + block(f"{root}:not([data-scheme='light'])", palette, theme["dark"], "  ") + ["}", ""]
+            + block(f"{root}[data-scheme='dark']", palette, theme["dark"]))
 
 
 def css(palette, logo, themes):
     parts = [["/* Generated by themes/generate.py from palette/palette.json and themes/*.json; "
               "change those. */"],
-             schemes("The logo, the same in every theme.", [":root"], palette, logo)]
+             schemes("The logo, the same in every theme.", ":root", palette, logo)]
     for name, theme in themes.items():
-        selectors = [f":root[data-theme='{name}']"]
-        comment = name
         if name == DEFAULT:
-            selectors.insert(0, ":root:not([data-theme])")
-            comment = f"{name}, also where no theme is set."
-        parts.append(schemes(comment, [s + "," for s in selectors[:-1]] + selectors[-1:],
-                             palette, theme))
+            parts.append(schemes(f"{name}, also where data-theme names no theme.", ":root",
+                                 palette, theme))
+        else:
+            parts.append(schemes(name, f":root[data-theme='{name}']", palette, theme))
     return "\n\n".join("\n".join(part) for part in parts) + "\n"
 
 
@@ -106,21 +108,24 @@ def cell(palette, colour):
 def table(palette, roles, group, theme):
     rows = ["| Role | For | Light | Dark |", "| --- | --- | --- | --- |"]
     rows += [f"| `--color-{role}` | {what} | {cell(palette, theme['light'][role])} "
-             f"| {cell(palette, theme['dark'][role])} |" for role, what in roles[group].items()]
+             f"| {cell(palette, theme['dark'][role])} |"
+             for role, what in roles[group]["roles"].items()]
     return "\n".join(rows)
 
 
 def tables(palette, roles, logo, themes):
-    parts = [f"### {GROUPS[LOGO]}, in every theme", table(palette, roles, LOGO, logo)]
+    parts = [f"### {roles[LOGO]['title']}, in every theme", table(palette, roles, LOGO, logo)]
     for name, theme in themes.items():
         parts.append(f"### The theme {name}")
-        for group in roles:
+        for group, members in roles.items():
             if group != LOGO:
-                parts += [f"#### {GROUPS[group]}", table(palette, roles, group, theme)]
+                parts += [f"#### {members['title']}", table(palette, roles, group, theme)]
     return "\n\n".join(parts)
 
 
 def readme(palette, roles, logo, themes, text):
+    if text.count(START) != 1 or text.count(END) != 1:
+        raise ValueError(f"README.md needs {START} and {END} once each")
     before, rest = text.split(START)
     after = rest.split(END)[1]
     return f"{before}{START}\n{tables(palette, roles, logo, themes)}\n{END}{after}"
