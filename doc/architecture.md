@@ -63,6 +63,9 @@ the build bakes the themes into the site's CSS.
 
 ## What does not follow a theme
 
+- The logo keeps its colours in every theme ([#6](https://github.com/guhilling/design/issues/6),
+  decided 2026-12-12). A design for an occasion, such as Christmas, may decorate it
+  ([#12](https://github.com/guhilling/design/issues/12)).
 - Other people's logos keep their colours (Kubernetes, Tux, Red Hat, …).
 - Files a browser loads by itself: the favicon and the touch icon stay the logo's.
 - hilling.it's backdrops are SVG files with fixed colours; they are drawn per theme (#7).
