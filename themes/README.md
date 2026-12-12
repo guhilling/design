@@ -21,12 +21,17 @@ stylesheets.
   A new theme is another `<name>.theme.json`.
 - [`logo.json`](logo.json): the logo's roles, the same in every theme, as its colours are printed
   (decided in [#6](https://github.com/guhilling/design/issues/6)).
-- [`generate.py`](generate.py) writes `themes.css` and the tables below; `test_generate.py` fails
+- [`pairs.json`](pairs.json): which role is drawn on which, its contrast floor, the exemptions,
+  and the roles that must differ; [`contrast.py`](contrast.py) checks every theme against it
+  ([doc/architecture.md](../doc/architecture.md#the-contrast-check) says how).
+- [`generate.py`](generate.py) writes `themes.css` and the tables below, and nothing while the
+  contrast check fails; `test_generate.py` fails
   when either is stale, when a theme misses a role, and when it names a colour the palette does
   not have.
 
 ```sh
 python3 themes/generate.py
+python3 themes/contrast.py                                # every theme's ratios
 python3 -m unittest discover -s themes -p 'test_*.py'
 ```
 
@@ -120,4 +125,49 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `--color-band-text` | text on the band | ![#f2f2f2](../palette/swatches/light-grey.svg) `light-grey` | ![#f2f2f2](../palette/swatches/light-grey.svg) `light-grey` |
 | `--color-band-muted` | secondary text on the band | ![#a9a9a9](../palette/swatches/mid-grey.svg) `mid-grey` | ![#a9a9a9](../palette/swatches/mid-grey.svg) `mid-grey` |
 | `--color-band-gap` | the room between the band and the footer | ![#f2f2f2](../palette/swatches/light-grey.svg) `light-grey` | ![#f2f2f2](../palette/swatches/light-grey.svg) `light-grey` |
+
+#### Contrast
+
+| Pair | For | Floor | Light | Dark |
+| --- | --- | --- | --- | --- |
+| `text` on `background` |  | 4.5:1 | 21.0:1 | 18.8:1 |
+| `text-muted` on `background` | secondary text; a form field's edge | 4.5:1 | 5.8:1 | 8.9:1 |
+| `heading` on `background` |  | 4.5:1 | 21.0:1 | 21.0:1 |
+| `link` on `background` |  | 4.5:1 | 6.0:1 | 13.8:1 |
+| `error` on `background` |  | 4.5:1 | 6.6:1 | 5.6:1 |
+| `focus` on `background` |  | 3.0:1 | 6.0:1 | 13.8:1 |
+| `accent` on `background` | underlines, a button's shape | 3.0:1 | 6.0:1 | 13.8:1 |
+| `brand` on `background` | the main button's shape | 3.0:1 | 6.0:1 | 3.5:1 |
+| `text` on `surface` | code blocks | 4.5:1 | 18.8:1 | 10.5:1 |
+| `text-muted` on `surface` |  | 4.5:1 | 5.2:1 | 5.0:1 |
+| `heading` on `surface` |  | 4.5:1 | 18.8:1 | 11.7:1 |
+| `link` on `surface` |  | 4.5:1 | 5.4:1 | 7.7:1 |
+| `on-accent` on `accent` | buttons | 4.5:1 | 6.0:1 | 13.8:1 |
+| `on-brand` on `brand` | the main button | 4.5:1 | 6.0:1 | 6.0:1 |
+| `frame-heading` on `frame` |  | 4.5:1 | 21.0:1 | 18.8:1 |
+| `frame-text-muted` on `frame` |  | 4.5:1 | 5.8:1 | 5.2:1 |
+| `box-surface` on `background` | a box against the page | 3.0:1 | 6.0:1 | 18.8:1 |
+| `box-text` on `box-surface` |  | 4.5:1 | 6.0:1 | 18.8:1 |
+| `box-text-muted` on `box-surface` |  | 4.5:1 | 6.0:1 | 18.8:1 |
+| `box-heading` on `box-surface` |  | 4.5:1 | 6.0:1 | 18.8:1 |
+| `box-link` on `box-surface` |  | 4.5:1 | 6.0:1 | 5.4:1 |
+| `box-focus` on `box-surface` |  | 3.0:1 | 6.0:1 | 18.8:1 |
+| `box-accent` on `box-surface` | a drawing's accent in a box | 3.0:1 | 3.9:1 | 5.4:1 |
+| `box-heading` on `box-background` | a drawing's lines on its panels | 3.0:1 | 6.0:1 | 21.0:1 |
+| `box-accent` on `box-background` |  | 3.0:1 | 3.9:1 | 6.0:1 |
+| `box-on-pill` on `box-pill` |  | 4.5:1 | 21.0:1 | 6.0:1 |
+| `box-pill` on `box-surface` |  | 3.0:1 | 6.0:1 | 5.4:1 |
+| `nav-text` on `nav-pill` |  | 4.5:1 | 18.8:1 | 18.8:1 |
+| `nav-current` on `nav-pill` |  | 3.0:1 | 5.4:1 | 18.8:1 |
+| `nav-on-current` on `nav-current` |  | 4.5:1 | 6.0:1 | 13.8:1 |
+| `nav-on-hover` on `nav-hover` |  | 4.5:1 | 13.8:1 | 13.8:1 |
+| `band-text` on `band` |  | 4.5:1 | 18.8:1 | 18.8:1 |
+| `band-muted` on `band` |  | 4.5:1 | 8.9:1 | 8.9:1 |
+| `accent` on `band` | the band's top line | 3.0:1 | 3.5:1 | 13.8:1 |
+| `logo-name` on `background` | "hilling" in the header; large, so 3:1 | 3.0:1 | 6.0:1 | 21.0:1 |
+| `surface` on `background` | exempt: the quiet grey of code blocks, which no text or control depends on (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.1:1 | 1.8:1 |
+| `border` on `background` | exempt: the quiet grey of lines and frames; a form field's edge, which must be seen, is text-muted (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.1:1 | 1.8:1 |
+| `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 1.4:1 | 1.4:1 |
+| `logo-it` on `logo-tld` | exempt: ".it" in the logo: the logo's own colours, printed on business cards, never change (#6) (proposed by Claude 2026-12-13, for Gunnar to confirm (#4)) | none | 2.6:1 | 2.6:1 |
+| `nav-pill` on `background` | exempt: the header's grey pill and round buttons: what they hold (text, icons) has its own floor against the pill (proposed by Claude 2026-12-13, for Gunnar to confirm (#4)) | none | 1.1:1 | 18.8:1 |
 <!-- themes:end -->

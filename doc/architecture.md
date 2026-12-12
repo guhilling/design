@@ -1,7 +1,7 @@
 # Architecture: palette, roles, themes
 
-> **Status (2026-12-12):** the palette, the roles and the theme `hilling` exist (v0.2.0, see
-> [themes/README.md](../themes/README.md)); a theme still names palette colours directly, as the
+> **Status (2026-12-13):** the palette, the roles, the theme `hilling` and the contrast check
+> exist (v0.3.0, see [themes/README.md](../themes/README.md)); a theme still names palette colours directly, as the
 > palette has no steps yet. The rest of this page is the plan, tracked by the epic
 > [#1](https://github.com/guhilling/design/issues/1); each part says which issue builds it. Update
 > the page in the same pull request that builds a part.
@@ -63,12 +63,30 @@ out as a dark ochre. Bright yellow lives in steps 1 to 3, on dark pages or with 
 
 ## The contrast check
 
-`pairs.json` lists which role is drawn on which, and its floor: WCAG's 4.5:1 for text, 3:1 for
-lines, shapes and a form field's edge. CI computes every pair for every theme and scheme and fails
-below a floor. One more kind of rule besides contrast: roles that must **differ**, such as
-`error` and `accent` (a red theme would otherwise show errors in the brand colour). The pairs come
-from the tables in hilling-it-website's
-[colour page](https://github.com/guhilling/hilling-it-website/blob/main/doc/colours.md).
+`themes/pairs.json` lists which role is drawn on which, and its floor: WCAG 2's 4.5:1 for text,
+3:1 for lines, shapes and a form field's edge. `themes/contrast.py` computes every pair for every
+theme and scheme, the logo's roles included; `generate.py` writes nothing while one is below its
+floor, and CI fails. The pairs come from the tables in hilling-it-website's
+[colour page](https://github.com/guhilling/hilling-it-website/blob/main/doc/colours.md), and
+[themes/README.md](../themes/README.md) shows each theme's ratios. WCAG 2 rather than APCA: it is
+what the site's colour page and the accessibility rules it follows measure.
+
+One more kind of rule besides contrast: roles that must **differ**, `error` from `accent` and
+from `link`, so that a red theme cannot show its errors in the brand's red. Two roles differ when
+their hues are at least 30° apart, or when one is a grey and the other is not: the logo's red
+`#b42318` and the dark orange `#be510e` are 19° apart and read as the same colour.
+
+**Exemptions** are pairs that stay below a floor on purpose, each with its reason and who decided
+it; a new one is Gunnar's to decide. Three were approved on 2026-12-12
+([#4](https://github.com/guhilling/design/issues/4)); the last two are proposed and wait for him:
+
+| Pair | Ratio (light, dark) | Why |
+| --- | --- | --- |
+| `surface` on `background` | 1.1:1, 1.8:1 | the quiet grey of code blocks, which no text or control depends on |
+| `border` on `background` | 1.1:1, 1.8:1 | the same grey for lines and frames; a form field's edge, which must be seen, is `text-muted` |
+| `nav-hover` on `nav-pill` | 1.4:1 | the entry under the pointer: the pointer already marks it, and its text has its own floor |
+| `logo-it` on `logo-tld` | 2.6:1 | ".it" in the logo, whose colours never change (proposed) |
+| `nav-pill` on `background` | 1.1:1, 18.8:1 | the header's pill and round buttons; what they hold has its own floor against the pill (proposed) |
 
 ## How a site gets it
 
