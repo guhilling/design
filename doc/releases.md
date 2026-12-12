@@ -10,10 +10,10 @@ The repository is public, so a site installs a tag straight from GitHub, without
 without a package registry:
 
 ```sh
-npm install github:guhilling/design#v0.2.0
+npm install github:guhilling/design#v0.3.0
 ```
 
-which writes `"@guhilling/design": "github:guhilling/design#v0.2.0"` into `package.json`; the
+which writes `"@guhilling/design": "github:guhilling/design#v0.3.0"` into `package.json`; the
 lockfile records the commit. Renovate's npm manager sees the tag and opens the pull request that
 moves a site to the next one, under the shared policy (majors wait for Gunnar).
 
@@ -33,3 +33,4 @@ builds on install; `test_package.py` holds both.
 | --- | --- |
 | v0.1.0 | the palette, moved from conventions |
 | v0.2.0 | `themes.css`: the roles and the theme `hilling` (#3) |
+| v0.3.0 | the contrast check: no theme below a floor reaches `themes.css` (#4) |

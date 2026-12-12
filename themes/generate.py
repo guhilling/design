@@ -4,7 +4,8 @@ roles.json names the roles a site colours with, by group, and what each is for. 
 themes/<name>.theme.json is a theme: for the light and the dark scheme, the palette colour each
 role takes; logo.json is the logo's, the same in every theme. themes.css sets them as custom
 properties, --color-<role>, one block for each theme and scheme. test_generate.py fails when
-either file is stale, and when a theme misses a role or names a colour the palette does not have.
+either file is stale, and when a theme misses a role or names a colour the palette does not have;
+contrast.py's check (pairs.json) must pass too, or nothing is written.
 
 How themes.css selects (test_generate.py shows a whole example):
 - Every selector is in :where(), so a site's own rule wins over a theme, whatever the order.
@@ -15,6 +16,8 @@ How themes.css selects (test_generate.py shows a whole example):
 """
 import json
 import pathlib
+
+import contrast
 
 HERE = pathlib.Path(__file__).resolve().parent
 PALETTE = HERE.parent / "palette" / "palette.json"
@@ -37,6 +40,10 @@ def load():
     names.sort(key=lambda name: name != DEFAULT)
     themes = {name: json.loads((HERE / f"{name}{SUFFIX}").read_text()) for name in names}
     check(palette, roles, logo, themes)
+    pairs = contrast.load()
+    problems = contrast.check_pairs(pairs, roles) + contrast.problems(palette, pairs, logo, themes)
+    if problems:
+        raise ValueError("\n".join(problems))
     return palette, roles, logo, themes
 
 
@@ -120,6 +127,7 @@ def tables(palette, roles, logo, themes):
         for group, members in roles.items():
             if group != LOGO:
                 parts += [f"#### {members['title']}", table(palette, roles, group, theme)]
+        parts += ["#### Contrast", contrast.table(palette, contrast.load(), logo, theme)]
     return "\n\n".join(parts)
 
 
