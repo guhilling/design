@@ -1,8 +1,10 @@
 # Architecture: palette, roles, themes
 
-> **Status (2026-12-11):** only the palette exists so far. The rest of this page is the plan,
-> tracked by the epic [#1](https://github.com/guhilling/design/issues/1); each part says which
-> issue builds it. Update the page in the same pull request that builds a part.
+> **Status (2026-12-12):** the palette, the roles and the theme `hilling` exist (v0.2.0, see
+> [themes/README.md](../themes/README.md)); a theme still names palette colours directly, as the
+> palette has no steps yet. The rest of this page is the plan, tracked by the epic
+> [#1](https://github.com/guhilling/design/issues/1); each part says which issue builds it. Update
+> the page in the same pull request that builds a part.
 
 The goal: hilling.it and TaskFest switch colour themes the way they switch between light and dark
 today, and no theme can reach a site with text that is too faint to read.
@@ -12,14 +14,26 @@ today, and no theme can reach a site with text that is too faint to read.
 | Layer | File | Says | Who reads it |
 | --- | --- | --- | --- |
 | Palette | `palette/palette.json` | every colour, as **steps of a hue** | the generator |
-| Roles | `roles.json` | which **step** each role takes, per scheme: `accent` → `strong` (light), `light` (dark) | the generator |
-| Themes | `themes/<name>.json` | which **hue** fills each group of roles: `accent` → blue | the generator |
+| Roles | `themes/roles.json` | the roles, by group; with #10 also which **step** each takes, per scheme: `accent` → `strong` (light), `light` (dark) | the generator |
+| Themes | `themes/<name>.theme.json` | which **hue** fills each group of roles: `accent` → blue | the generator |
 
-The generator writes `themes.css`: one `[data-theme="<name>"]` block per theme and scheme,
-setting the roles as custom properties. A site imports that file and uses only the roles, in its
-CSS and in its inline SVGs (`class="accent"`, `var(--accent)`); its own roles (hilling.it's pill,
-band, `--ill-accent`) it derives from the shared ones. `<html data-theme data-scheme>` picks the
-theme and the scheme, both set before the first paint, as the scheme is today.
+The generator writes `themes.css`: one block per theme and scheme, setting the roles as custom
+properties, `--color-<role>`; every selector is in `:where()`, so a site's own rule wins. A site imports that file and uses only
+the roles, in its CSS and in its inline SVGs (`var(--color-accent)`); what is its own (hilling.it's
+`--ill-accent`) it derives from them. `<html data-theme data-scheme>` picks the theme and the
+scheme, both set before the first paint, as the scheme is today. `hilling` is on `:root`, so a
+missing, empty or unknown `data-theme` still gets every role; without `data-scheme` the scheme is
+the system's.
+
+**What exists (#3)** is the last two layers in one: `themes/roles.json` names the roles by group,
+and a theme, `themes/hilling.theme.json`, gives each role a palette colour for each scheme. The step in
+between comes with the new palette (#10), whose hues all have the same steps; then a theme names
+hues and `roles.json` the steps. The role names come from hilling.it's custom properties. A box,
+which shows the other scheme (hilling.it's cards), has roles of its own, `box-*`, which the site
+maps onto the page's roles inside the box, so that its drawings follow too. The navigation's and
+the footer's colours are roles (`nav-*`, `band-*`) for the same reason: a theme reaches them.
+The logo's roles are in `themes/logo.json`, the same in every theme
+([#6](https://github.com/guhilling/design/issues/6)).
 
 A theme is light **and** dark: today's colours become the theme `hilling`, and the header's switch
 keeps switching the scheme within whatever theme is active.

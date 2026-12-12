@@ -17,6 +17,14 @@ jobs:
       - name: palette.css, the swatches and the table are what palette.json says
         run: python3 -m unittest discover -s palette -p 'test_*.py' -v
 
+  themes:
+    name: themes
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: themes.css and the tables are what the themes say; hilling is what hilling.it shows
+        run: python3 -m unittest discover -s themes -p 'test_*.py' -v
+
   package:
     name: package
     runs-on: ubuntu-26.04

@@ -1,0 +1,16 @@
+{
+  "light": {
+    "logo-name": "logo-blue",
+    "logo-tld": "logo-green",
+    "logo-it": "white",
+    "logo-dot": "logo-dot",
+    "logo-dot-on-dark": "black"
+  },
+  "dark": {
+    "logo-name": "white",
+    "logo-tld": "logo-green",
+    "logo-it": "white",
+    "logo-dot": "black",
+    "logo-dot-on-dark": "black"
+  }
+}
