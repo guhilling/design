@@ -6,8 +6,8 @@ import unittest
 
 import generate
 
-# What hilling.it sets today (src/styles/site.css on main, 2026-12-12; its doc/colours.md lists
-# them), light and dark. Written out rather than read from the palette, so that a changed palette
+# What hilling.it sets today (src/styles/site.css on main, 2026-12-12; its colour page lists
+# them: https://github.com/guhilling/hilling-it-website/blob/main/doc/colours.md), light and dark. Written out rather than read from the palette, so that a changed palette
 # value or a role pointing at the wrong colour fails here.
 HILLING_IT = {
     # The page.
