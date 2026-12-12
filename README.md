@@ -4,12 +4,15 @@ The colours, themes and faces that [hilling.it](https://github.com/guhilling/hil
 and [TaskFest](https://github.com/guhilling/ai-assisted-todolist) share.
 
 - [The palette](palette/README.md): every colour, what it is for, and its contrast.
-- [Architecture](doc/architecture.md): palette, roles and themes, and the contrast check (planned,
-  epic [#1](https://github.com/guhilling/design/issues/1)).
+- [The themes](themes/README.md): the roles a site colours with, and the colour each takes in each
+  theme.
+- [Architecture](doc/architecture.md): palette, roles and themes, and the contrast check (epic
+  [#1](https://github.com/guhilling/design/issues/1)).
 - [Releases](doc/releases.md): tags, and how a site installs one.
 
 ```sh
 python3 -m unittest discover -s palette -p 'test_*.py'   # the palette's generated files
+python3 -m unittest discover -s themes -p 'test_*.py'    # the themes and themes.css
 python3 -m unittest test_package                          # what npm installs
 ```
 

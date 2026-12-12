@@ -1,0 +1,56 @@
+{
+  "logo": {
+    "logo-name": "\"hilling\" in the logo; light where the page is dark",
+    "logo-tld": "the box behind \".it\"",
+    "logo-it": "\".it\" in its box",
+    "logo-dot": "the dot; black where \"hilling\" is light",
+    "logo-dot-dark": "the dot on a dark band, whatever the page's scheme"
+  },
+  "page": {
+    "background": "the page",
+    "surface": "quiet areas: code blocks",
+    "border": "lines and frames",
+    "text": "text",
+    "text-muted": "secondary text: captions, notes; a form field's edge",
+    "heading": "headings, and the drawings' lines",
+    "link": "links in text",
+    "focus": "focus rings",
+    "accent": "hover underlines, the line above a card's title, buttons, the drawings' accent",
+    "on-accent": "text on the accent",
+    "error": "error messages and an invalid field's edge",
+    "brand": "the brand's colour in both schemes: the front page's main button, a course's facts",
+    "on-brand": "text on the brand's colour"
+  },
+  "frame": {
+    "frame": "the photo's and the badges' frames, and cards framed like them",
+    "frame-heading": "headings in a framed card",
+    "frame-text-muted": "secondary text in a framed card"
+  },
+  "box": {
+    "box-surface": "a box: cards and the course list, in the other scheme",
+    "box-background": "a drawing's panels in a box",
+    "box-border": "lines in a box",
+    "box-text": "text in a box",
+    "box-text-muted": "secondary text in a box",
+    "box-heading": "headings in a box, and its drawings' lines",
+    "box-link": "links in a box",
+    "box-focus": "focus rings in a box",
+    "box-accent": "the accent in a box, and its drawings' accent",
+    "box-pill": "a pill in a box: a course's duration",
+    "box-on-pill": "text on a box's pill"
+  },
+  "nav": {
+    "nav-pill": "the header's pill, and the round buttons beside it",
+    "nav-text": "the entries' text on the pill",
+    "nav-current": "the current page's entry",
+    "nav-on-current": "its text",
+    "nav-hover": "the entry under the pointer",
+    "nav-on-hover": "its text"
+  },
+  "band": {
+    "band": "the footer, and the front page's band",
+    "band-text": "text on the band",
+    "band-muted": "secondary text on the band",
+    "band-gap": "the room between the band and the footer"
+  }
+}

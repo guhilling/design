@@ -1,0 +1,172 @@
+"""themes.css and README.md's tables say what the themes say (generate.py writes them), every
+theme fills every role in both schemes from the palette, and the theme hilling is what hilling.it
+shows today."""
+import json
+import unittest
+
+import generate
+
+# What hilling.it sets today (src/styles/site.css on main, 2026-12-12; its doc/colours.md lists
+# them), light and dark. Written out rather than read from the palette, so that a changed palette
+# value or a role pointing at the wrong colour fails here.
+HILLING_IT = {
+    # The page.
+    "background": ("#ffffff", "#000000"),
+    "surface": ("#f2f2f2", "#383838"),
+    "border": ("#f2f2f2", "#383838"),
+    "text": ("#000000", "#f2f2f2"),
+    "text-muted": ("#656565", "#a9a9a9"),
+    "heading": ("#000000", "#ffffff"),
+    "link": ("#0067a6", "#a6d8f5"),
+    "focus": ("#0067a6", "#a6d8f5"),
+    "accent": ("#0067a6", "#a6d8f5"),
+    "on-accent": ("#ffffff", "#000000"),
+    "error": ("#b42318", "#f04438"),
+    # The front page's Kontakt and a course's facts: the logo's blue in both schemes.
+    "brand": ("#0067a6", "#0067a6"),
+    "on-brand": ("#ffffff", "#ffffff"),
+    # The photo's and the badges' frames, and the project card framed like them.
+    "frame": ("#ffffff", "#f2f2f2"),
+    "frame-heading": ("#000000", "#000000"),
+    "frame-text-muted": ("#656565", "#656565"),
+    # Cards and the course list, in the other scheme.
+    "box-surface": ("#0067a6", "#f2f2f2"),
+    "box-background": ("#0067a6", "#ffffff"),
+    "box-border": ("#0067a6", "#f2f2f2"),
+    "box-text": ("#ffffff", "#000000"),
+    "box-text-muted": ("#ffffff", "#000000"),
+    "box-heading": ("#ffffff", "#000000"),
+    "box-link": ("#ffffff", "#0067a6"),
+    "box-focus": ("#ffffff", "#000000"),
+    "box-accent": ("#a6d8f5", "#0067a6"),
+    "box-pill": ("#ffffff", "#0067a6"),
+    "box-on-pill": ("#000000", "#ffffff"),
+    # The header's grey pill and its entries.
+    "nav-pill": ("#f2f2f2", "#f2f2f2"),
+    "nav-text": ("#000000", "#000000"),
+    "nav-current": ("#0067a6", "#000000"),
+    "nav-on-current": ("#ffffff", "#a6d8f5"),
+    "nav-hover": ("#a6d8f5", "#a6d8f5"),
+    "nav-on-hover": ("#000000", "#000000"),
+    # The footer and the front page's band, and the grey between them.
+    "band": ("#000000", "#000000"),
+    "band-text": ("#f2f2f2", "#f2f2f2"),
+    "band-muted": ("#a9a9a9", "#a9a9a9"),
+    "band-gap": ("#f2f2f2", "#f2f2f2"),
+}
+
+# The logo, the same in every theme (its colours are printed on business cards, #6).
+LOGO = {
+    "logo-name": ("#0067a6", "#ffffff"),
+    "logo-tld": ("#7eae2a", "#7eae2a"),
+    "logo-it": ("#ffffff", "#ffffff"),
+    "logo-dot": ("#f28b4b", "#000000"),
+    "logo-dot-dark": ("#000000", "#000000"),
+}
+
+
+class ThemesTest(unittest.TestCase):
+
+    def setUp(self):
+        self.palette, self.roles, self.logo, self.themes = generate.load()
+
+    def test_the_css_is_current(self):
+        self.assertEqual(generate.css(self.palette, self.logo, self.themes),
+                         (generate.HERE / "themes.css").read_text())
+
+    def test_the_tables_are_current(self):
+        text = (generate.HERE / "README.md").read_text()
+        self.assertEqual(generate.readme(self.palette, self.roles, self.logo, self.themes, text), text)
+
+    def test_hilling_is_what_hilling_it_shows_today(self):
+        for scheme, index in (("light", 0), ("dark", 1)):
+            values = generate.values(self.palette, self.themes["hilling"][scheme])
+            with self.subTest(scheme=scheme):
+                self.assertEqual(values, {role: pair[index] for role, pair in HILLING_IT.items()})
+
+    def test_the_logo_is_the_logos(self):
+        for scheme, index in (("light", 0), ("dark", 1)):
+            with self.subTest(scheme=scheme):
+                self.assertEqual(generate.values(self.palette, self.logo[scheme]),
+                                 {role: pair[index] for role, pair in LOGO.items()})
+
+    def test_hilling_comes_first_and_is_the_default(self):
+        self.assertEqual(next(iter(self.themes)), "hilling")
+
+    def test_every_theme_fills_every_role_in_both_schemes(self):
+        for name, theme in self.themes.items():
+            for scheme in generate.SCHEMES:
+                with self.subTest(theme=name, scheme=scheme):
+                    self.assertEqual(list(theme[scheme]), generate.role_names(self.roles))
+
+    def test_the_logo_fills_its_roles_in_both_schemes(self):
+        self.assertEqual(list(self.logo["light"]), list(self.logo["dark"]))
+        self.assertEqual(list(self.logo["light"]), list(self.roles["logo"]))
+
+    def test_a_role_missing_from_a_theme_is_refused(self):
+        roles = {"page": {"text": "text", "background": "the page"}}
+        theme = {"light": {"text": "black"}, "dark": {"text": "white", "background": "black"}}
+        with self.assertRaisesRegex(ValueError, r"plain, light: missing background"):
+            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"plain": theme})
+
+    def test_a_role_the_roles_do_not_know_is_refused(self):
+        roles = {"page": {"text": "text"}}
+        theme = {"light": {"text": "black", "txet": "black"}, "dark": {"text": "white"}}
+        with self.assertRaisesRegex(ValueError, r"plain, light: unknown txet"):
+            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"plain": theme})
+
+    def test_a_colour_not_in_the_palette_is_refused(self):
+        roles = {"page": {"text": "text"}}
+        theme = {"light": {"text": "black"}, "dark": {"text": "#ffffff"}}
+        with self.assertRaisesRegex(ValueError, r"plain, dark: text is #ffffff, not a palette colour"):
+            generate.check(self.palette, roles, {"light": {}, "dark": {}}, {"plain": theme})
+
+    def test_the_css_sets_each_theme_light_and_dark_hilling_also_without_a_theme(self):
+        palette = {"white": "#ffffff", "black": "#000000"}
+        logo = {"light": {"logo-dot": "black"}, "dark": {"logo-dot": "white"}}
+        themes = {
+            "hilling": {"light": {"text": "black"}, "dark": {"text": "white"}},
+            "snow": {"light": {"text": "white"}, "dark": {"text": "black"}},
+        }
+        self.assertEqual(generate.css(palette, logo, themes), """\
+/* Generated by themes/generate.py from palette/palette.json and themes/*.json; change those. */
+
+/* The logo, the same in every theme. */
+:root {
+  --color-logo-dot: #000000; /* black */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-logo-dot: #ffffff; /* white */
+  }
+}
+
+/* hilling, also where no theme is set. */
+:root:not([data-theme]),
+:root[data-theme='hilling'] {
+  --color-text: #000000; /* black */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]),
+  :root[data-theme='hilling'] {
+    --color-text: #ffffff; /* white */
+  }
+}
+
+/* snow */
+:root[data-theme='snow'] {
+  --color-text: #ffffff; /* white */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='snow'] {
+    --color-text: #000000; /* black */
+  }
+}
+""")
+
+
+if __name__ == "__main__":
+    unittest.main()
