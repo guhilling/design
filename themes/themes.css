@@ -149,3 +149,126 @@
   --color-band-muted: #a9a9a9; /* mid-grey */
   --color-band-gap: #f2f2f2; /* light-grey */
 }
+
+/* taskfest */
+:where(:root[data-theme='taskfest']) {
+  --color-background: #ffffff; /* white */
+  --color-surface: #f2f2f2; /* light-grey */
+  --color-border: #f2f2f2; /* light-grey */
+  --color-text: #000000; /* black */
+  --color-text-muted: #656565; /* grey */
+  --color-heading: #000000; /* black */
+  --color-link: #0067a6; /* logo-blue */
+  --color-focus: #0067a6; /* logo-blue */
+  --color-accent: #0067a6; /* logo-blue */
+  --color-on-accent: #ffffff; /* white */
+  --color-error: #b42318; /* red */
+  --color-brand: #58791d; /* logo-green-dark */
+  --color-on-brand: #ffffff; /* white */
+  --color-frame: #ffffff; /* white */
+  --color-frame-heading: #000000; /* black */
+  --color-frame-text-muted: #656565; /* grey */
+  --color-box-surface: #0067a6; /* logo-blue */
+  --color-box-background: #0067a6; /* logo-blue */
+  --color-box-border: #0067a6; /* logo-blue */
+  --color-box-text: #ffffff; /* white */
+  --color-box-text-muted: #ffffff; /* white */
+  --color-box-heading: #ffffff; /* white */
+  --color-box-link: #ffffff; /* white */
+  --color-box-focus: #ffffff; /* white */
+  --color-box-accent: #a6d8f5; /* light-blue */
+  --color-box-pill: #ffffff; /* white */
+  --color-box-on-pill: #000000; /* black */
+  --color-nav-pill: #f2f2f2; /* light-grey */
+  --color-nav-text: #000000; /* black */
+  --color-nav-current: #0067a6; /* logo-blue */
+  --color-nav-on-current: #ffffff; /* white */
+  --color-nav-hover: #a6d8f5; /* light-blue */
+  --color-nav-on-hover: #000000; /* black */
+  --color-band: #000000; /* black */
+  --color-band-text: #f2f2f2; /* light-grey */
+  --color-band-muted: #a9a9a9; /* mid-grey */
+  --color-band-gap: #f2f2f2; /* light-grey */
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-theme='taskfest']:not([data-scheme='light'])) {
+    --color-background: #000000; /* black */
+    --color-surface: #383838; /* charcoal */
+    --color-border: #383838; /* charcoal */
+    --color-text: #f2f2f2; /* light-grey */
+    --color-text-muted: #a9a9a9; /* mid-grey */
+    --color-heading: #ffffff; /* white */
+    --color-link: #a6d8f5; /* light-blue */
+    --color-focus: #a6d8f5; /* light-blue */
+    --color-accent: #a6d8f5; /* light-blue */
+    --color-on-accent: #000000; /* black */
+    --color-error: #f3685e; /* pale-red */
+    --color-brand: #7eae2a; /* logo-green */
+    --color-on-brand: #000000; /* black */
+    --color-frame: #f2f2f2; /* light-grey */
+    --color-frame-heading: #000000; /* black */
+    --color-frame-text-muted: #656565; /* grey */
+    --color-box-surface: #f2f2f2; /* light-grey */
+    --color-box-background: #ffffff; /* white */
+    --color-box-border: #f2f2f2; /* light-grey */
+    --color-box-text: #000000; /* black */
+    --color-box-text-muted: #000000; /* black */
+    --color-box-heading: #000000; /* black */
+    --color-box-link: #0067a6; /* logo-blue */
+    --color-box-focus: #000000; /* black */
+    --color-box-accent: #0067a6; /* logo-blue */
+    --color-box-pill: #0067a6; /* logo-blue */
+    --color-box-on-pill: #ffffff; /* white */
+    --color-nav-pill: #f2f2f2; /* light-grey */
+    --color-nav-text: #000000; /* black */
+    --color-nav-current: #000000; /* black */
+    --color-nav-on-current: #a6d8f5; /* light-blue */
+    --color-nav-hover: #a6d8f5; /* light-blue */
+    --color-nav-on-hover: #000000; /* black */
+    --color-band: #000000; /* black */
+    --color-band-text: #f2f2f2; /* light-grey */
+    --color-band-muted: #a9a9a9; /* mid-grey */
+    --color-band-gap: #f2f2f2; /* light-grey */
+  }
+}
+
+:where(:root[data-theme='taskfest'][data-scheme='dark']) {
+  --color-background: #000000; /* black */
+  --color-surface: #383838; /* charcoal */
+  --color-border: #383838; /* charcoal */
+  --color-text: #f2f2f2; /* light-grey */
+  --color-text-muted: #a9a9a9; /* mid-grey */
+  --color-heading: #ffffff; /* white */
+  --color-link: #a6d8f5; /* light-blue */
+  --color-focus: #a6d8f5; /* light-blue */
+  --color-accent: #a6d8f5; /* light-blue */
+  --color-on-accent: #000000; /* black */
+  --color-error: #f3685e; /* pale-red */
+  --color-brand: #7eae2a; /* logo-green */
+  --color-on-brand: #000000; /* black */
+  --color-frame: #f2f2f2; /* light-grey */
+  --color-frame-heading: #000000; /* black */
+  --color-frame-text-muted: #656565; /* grey */
+  --color-box-surface: #f2f2f2; /* light-grey */
+  --color-box-background: #ffffff; /* white */
+  --color-box-border: #f2f2f2; /* light-grey */
+  --color-box-text: #000000; /* black */
+  --color-box-text-muted: #000000; /* black */
+  --color-box-heading: #000000; /* black */
+  --color-box-link: #0067a6; /* logo-blue */
+  --color-box-focus: #000000; /* black */
+  --color-box-accent: #0067a6; /* logo-blue */
+  --color-box-pill: #0067a6; /* logo-blue */
+  --color-box-on-pill: #ffffff; /* white */
+  --color-nav-pill: #f2f2f2; /* light-grey */
+  --color-nav-text: #000000; /* black */
+  --color-nav-current: #000000; /* black */
+  --color-nav-on-current: #a6d8f5; /* light-blue */
+  --color-nav-hover: #a6d8f5; /* light-blue */
+  --color-nav-on-hover: #000000; /* black */
+  --color-band: #000000; /* black */
+  --color-band-text: #f2f2f2; /* light-grey */
+  --color-band-muted: #a9a9a9; /* mid-grey */
+  --color-band-gap: #f2f2f2; /* light-grey */
+}

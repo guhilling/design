@@ -1,6 +1,6 @@
 """themes.css and README.md's tables say what the themes say (generate.py writes them), every
-theme fills every role in both schemes from the palette, and the theme hilling is what hilling.it
-shows today."""
+theme fills every role in both schemes from the palette, the theme hilling is what hilling.it
+shows today, and the theme taskfest what TaskFest's web front end shows."""
 import json
 import unittest
 
@@ -55,6 +55,24 @@ HILLING_IT = {
     "band-gap": ("#f2f2f2", "#f2f2f2"),
 }
 
+# What TaskFest's web front end sets today (frontend/src/App.css in guhilling/ai-assisted-todolist,
+# main, 2026-12-13), light and dark, for the roles it takes (#14). Its other roles are hilling's.
+TASKFEST = {
+    "background": ("#ffffff", "#000000"),        # --bg, and --surface: the page itself
+    "surface": ("#f2f2f2", "#383838"),           # --surface-raised
+    "border": ("#f2f2f2", "#383838"),
+    "text": ("#000000", "#f2f2f2"),
+    "text-muted": ("#656565", "#a9a9a9"),        # and --field-edge, --importance-low
+    "accent": ("#0067a6", "#a6d8f5"),            # and --importance-medium
+    "on-accent": ("#ffffff", "#000000"),         # --accent-contrast
+    # The pale red in dark: on charcoal, where an upload problem and "Delete" show, it has 3.9:1,
+    # the light red 3.1:1 (Gunnar, 2026-12-10, in TaskFest's doc/decisions/frontend.md).
+    "error": ("#b42318", "#f3685e"),             # --danger
+    # TaskFest's colour is green: the logo's, darker where it must be read on white.
+    "brand": ("#58791d", "#7eae2a"),             # --brand-strong
+    "on-brand": ("#ffffff", "#000000"),          # --accent-contrast on --brand-strong
+}
+
 # The logo, the same in every theme (its colours are printed on business cards, #6).
 LOGO = {
     "logo-name": ("#0067a6", "#ffffff"),
@@ -99,6 +117,20 @@ class ThemesTest(unittest.TestCase):
             values = generate.values(self.palette, self.themes["hilling"][scheme])
             with self.subTest(scheme=scheme):
                 self.assertEqual(values, {role: pair[index] for role, pair in HILLING_IT.items()})
+
+    def test_taskfest_is_what_taskfest_shows_today(self):
+        for scheme, index in (("light", 0), ("dark", 1)):
+            values = generate.values(self.palette, self.themes["taskfest"][scheme])
+            with self.subTest(scheme=scheme):
+                self.assertEqual({role: values[role] for role in TASKFEST},
+                                 {role: pair[index] for role, pair in TASKFEST.items()})
+
+    def test_taskfest_differs_from_hilling_only_where_taskfest_does(self):
+        for scheme in ("light", "dark"):
+            hilling, taskfest = self.themes["hilling"][scheme], self.themes["taskfest"][scheme]
+            with self.subTest(scheme=scheme):
+                self.assertLessEqual({role for role in hilling if hilling[role] != taskfest[role]},
+                                     set(TASKFEST))
 
     def test_the_logo_is_the_logos(self):
         for scheme, index in (("light", 0), ("dark", 1)):
