@@ -52,10 +52,10 @@
      "decided": "Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)"},
     {"front": "logo-it", "back": "logo-tld",
      "reason": "\".it\" in the logo: the logo's own colours, printed on business cards, never change (#6)",
-     "decided": "proposed by Claude 2026-12-13, for Gunnar to confirm (#4)"},
+     "decided": "Gunnar, 2026-12-13 (#4)"},
     {"front": "nav-pill", "back": "background",
      "reason": "the header's grey pill and round buttons: what they hold (text, icons) has its own floor against the pill",
-     "decided": "proposed by Claude 2026-12-13, for Gunnar to confirm (#4)"}
+     "decided": "Gunnar, 2026-12-13 (#4)"}
   ],
   "differ": [
     {"roles": ["error", "accent"], "reason": "an error must not look like the brand's accent"},
