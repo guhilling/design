@@ -28,9 +28,11 @@ builds on install; `test_package.py` holds both.
 | `@guhilling/design/palette.css` | the colours as custom properties, `--palette-<name>` |
 | `@guhilling/design/palette.json` | the same as data, for generators such as hilling.it's backdrops |
 | `@guhilling/design/themes.css` | the roles of every theme, `--color-<role>`, light and dark ([themes/README.md](../themes/README.md)) |
+| `@guhilling/design/themes.json` | the same as data, each role with its value, for generators such as hilling.it's backdrops |
 
 | Tag | What came |
 | --- | --- |
 | v0.1.0 | the palette, moved from conventions |
 | v0.2.0 | `themes.css`: the roles and the theme `hilling` (#3) |
 | v0.3.0 | the contrast check: no theme below a floor reaches `themes.css` (#4) |
+| v0.4.0 | `themes.json`: the themes as data, for hilling.it's backdrops (#7) |

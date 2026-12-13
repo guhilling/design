@@ -24,9 +24,9 @@ stylesheets.
 - [`pairs.json`](pairs.json): which role is drawn on which, its contrast floor, the exemptions,
   and the roles that must differ; [`contrast.py`](contrast.py) checks every theme against it
   ([doc/architecture.md](../doc/architecture.md#the-contrast-check) says how).
-- [`generate.py`](generate.py) writes `themes.css` and the tables below, and nothing while the
-  contrast check fails; `test_generate.py` fails
-  when either is stale, when a theme misses a role, and when it names a colour the palette does
+- [`generate.py`](generate.py) writes `themes.css`, `themes.json` (the same values as data, for
+  generators such as hilling.it's backdrops) and the tables below, and nothing while the contrast
+  check fails; `test_generate.py` fails when any of them is stale, when a theme misses a role, and when it names a colour the palette does
   not have.
 
 ```sh

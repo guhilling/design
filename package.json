@@ -1,6 +1,6 @@
 {
   "name": "@guhilling/design",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Colours, themes and faces shared by hilling.it and TaskFest",
   "private": true,
   "license": "Apache-2.0",
@@ -11,11 +11,13 @@
   "files": [
     "palette/palette.css",
     "palette/palette.json",
-    "themes/themes.css"
+    "themes/themes.css",
+    "themes/themes.json"
   ],
   "exports": {
     "./palette.css": "./palette/palette.css",
     "./palette.json": "./palette/palette.json",
-    "./themes.css": "./themes/themes.css"
+    "./themes.css": "./themes/themes.css",
+    "./themes.json": "./themes/themes.json"
   }
 }
