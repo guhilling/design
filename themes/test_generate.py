@@ -75,6 +75,21 @@ class ThemesTest(unittest.TestCase):
         self.assertEqual(generate.css(self.palette, self.logo, self.themes),
                          (generate.HERE / "themes.css").read_text())
 
+    def test_the_json_is_current(self):
+        self.assertEqual(generate.resolved(self.palette, self.logo, self.themes),
+                         (generate.HERE / "themes.json").read_text())
+
+    def test_the_json_has_every_role_with_its_value_the_logos_included(self):
+        data = json.loads(generate.resolved(self.palette, self.logo, self.themes))
+        self.assertEqual(list(data), list(self.themes))
+        for scheme, index in (("light", 0), ("dark", 1)):
+            with self.subTest(scheme=scheme):
+                hilling = data["hilling"][scheme]
+                self.assertEqual({role: hilling[role] for role in HILLING_IT},
+                                 {role: pair[index] for role, pair in HILLING_IT.items()})
+                self.assertEqual({role: hilling[role] for role in self.logo[scheme]},
+                                 generate.values(self.palette, self.logo[scheme]))
+
     def test_the_tables_are_current(self):
         text = (generate.HERE / "README.md").read_text()
         self.assertEqual(generate.readme(self.palette, self.roles, self.logo, self.themes, text), text)

@@ -18,8 +18,10 @@ today, and no theme can reach a site with text that is too faint to read.
 | Themes | `themes/<name>.theme.json` | which **hue** fills each group of roles: `accent` → blue | the generator |
 
 The generator writes `themes.css`: one block per theme and scheme, setting the roles as custom
-properties, `--color-<role>`; every selector is in `:where()`, so a site's own rule wins. A site imports that file and uses only
-the roles, in its CSS and in its inline SVGs (`var(--color-accent)`); what is its own (hilling.it's
+properties, `--color-<role>`; every selector is in `:where()`, so a site's own rule wins. It also
+writes `themes.json`, the same values as data, for what a site draws at build time (hilling.it's
+backdrops, [#7](https://github.com/guhilling/design/issues/7)). A site imports `themes.css` and uses
+only the roles, in its CSS and in its inline SVGs (`var(--color-accent)`); what is its own (hilling.it's
 `--ill-accent`) it derives from them. `<html data-theme data-scheme>` picks the theme and the
 scheme, both set before the first paint, as the scheme is today. `hilling` is on `:root`, so a
 missing, empty or unknown `data-theme` still gets every role; without `data-scheme` the scheme is

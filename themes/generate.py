@@ -1,10 +1,12 @@
-"""Writes themes.css and the tables in README.md from the themes: python3 themes/generate.py
+"""Writes themes.css, themes.json and the tables in README.md from the themes:
+python3 themes/generate.py
 
 roles.json names the roles a site colours with, by group, and what each is for. Each
 themes/<name>.theme.json is a theme: for the light and the dark scheme, the palette colour each
 role takes; logo.json is the logo's, the same in every theme. themes.css sets them as custom
-properties, --color-<role>, one block for each theme and scheme. test_generate.py fails when
-either file is stale, and when a theme misses a role or names a colour the palette does not have;
+properties, --color-<role>, one block for each theme and scheme; themes.json has the same values as
+data, for generators such as hilling.it's backdrops. test_generate.py fails when any of them is
+stale, and when a theme misses a role or names a colour the palette does not have;
 contrast.py's check (pairs.json) must pass too, or nothing is written.
 
 How themes.css selects (test_generate.py shows a whole example):
@@ -111,6 +113,15 @@ def css(palette, logo, themes):
     return "\n\n".join("\n".join(part) for part in parts) + "\n"
 
 
+def resolved(palette, logo, themes):
+    """themes.json: every theme's roles with their values, light and dark, the logo's included,
+    the default theme first."""
+    data = {name: {scheme: {**values(palette, logo[scheme]), **values(palette, theme[scheme])}
+                   for scheme in SCHEMES}
+            for name, theme in themes.items()}
+    return json.dumps(data, indent=2) + "\n"
+
+
 def cell(palette, colour):
     return f"![{palette[colour]}]({SWATCHES}/{colour}.svg) `{colour}`"
 
@@ -145,6 +156,7 @@ def readme(palette, roles, logo, themes, text):
 def main():
     palette, roles, logo, themes = load()
     (HERE / "themes.css").write_text(css(palette, logo, themes))
+    (HERE / "themes.json").write_text(resolved(palette, logo, themes))
     page = HERE / "README.md"
     page.write_text(readme(palette, roles, logo, themes, page.read_text()))
 
