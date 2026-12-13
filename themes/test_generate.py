@@ -66,7 +66,8 @@ TASKFEST = {
     "accent": ("#0067a6", "#a6d8f5"),            # and --importance-medium
     "on-accent": ("#ffffff", "#000000"),         # --accent-contrast
     # The pale red in dark: on charcoal, where an upload problem and "Delete" show, it has 3.9:1,
-    # the light red 3.1:1 (Gunnar, 2026-12-10, in TaskFest's doc/decisions/frontend.md).
+    # the light red 3.1:1 (Gunnar, 2026-12-10:
+    # https://github.com/guhilling/ai-assisted-todolist/blob/main/doc/decisions/frontend.md).
     "error": ("#b42318", "#f3685e"),             # --danger
     # TaskFest's colour is green: the logo's, darker where it must be read on white.
     "brand": ("#58791d", "#7eae2a"),             # --brand-strong
