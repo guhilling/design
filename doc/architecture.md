@@ -73,20 +73,20 @@ what the site's colour page and the accessibility rules it follows measure.
 
 One more kind of rule besides contrast: roles that must **differ**, `error` from `accent` and
 from `link`, so that a red theme cannot show its errors in the brand's red. Two roles differ when
-their hues are at least 30° apart, or when one is a grey and the other is not: the logo's red
-`#b42318` and the dark orange `#be510e` are 19° apart and read as the same colour.
+their hues are at least 30° apart, or when one is a grey and the other is not: the error red
+`#b42318` and the logo's orange, darkened (`#be510e`), are 19° apart and read alike.
 
 **Exemptions** are pairs that stay below a floor on purpose, each with its reason and who decided
-it; a new one is Gunnar's to decide. Three were approved on 2026-12-12
-([#4](https://github.com/guhilling/design/issues/4)); the last two are proposed and wait for him:
+it; a new one is Gunnar's to decide. He approved the first three on 2026-12-12 and the last two on
+2026-12-13 ([#4](https://github.com/guhilling/design/issues/4)):
 
 | Pair | Ratio (light, dark) | Why |
 | --- | --- | --- |
 | `surface` on `background` | 1.1:1, 1.8:1 | the quiet grey of code blocks, which no text or control depends on |
 | `border` on `background` | 1.1:1, 1.8:1 | the same grey for lines and frames; a form field's edge, which must be seen, is `text-muted` |
 | `nav-hover` on `nav-pill` | 1.4:1 | the entry under the pointer: the pointer already marks it, and its text has its own floor |
-| `logo-it` on `logo-tld` | 2.6:1 | ".it" in the logo, whose colours never change (proposed) |
-| `nav-pill` on `background` | 1.1:1, 18.8:1 | the header's pill and round buttons; what they hold has its own floor against the pill (proposed) |
+| `logo-it` on `logo-tld` | 2.6:1 | ".it" in the logo, whose colours never change |
+| `nav-pill` on `background` | 1.1:1, 18.8:1 | the header's pill and round buttons; what they hold has its own floor against the pill |
 
 ## How a site gets it
 
