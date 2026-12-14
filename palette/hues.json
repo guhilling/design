@@ -74,7 +74,7 @@
     },
     {
       "name": "violet",
-      "hue": {"tint": 302.03, "light": 302.03, "soft": 302.03},
+      "hue": "vfl-violet",
       "anchors": {"strong": "vfl-violet-light", "deep": "vfl-violet"},
       "why": "Gunnar, 2026-12-14: the VfL Osnabrück's two violets, exact, for a theme of its own: the light one as strong, the dark one as deep. The other steps keep the dark one's hue."
     },

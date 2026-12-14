@@ -78,7 +78,6 @@
     "band-stripe": "violet-strong",
     "band-text": "grey-tint",
     "band-muted": "grey-light",
-    "band-line": "violet-light",
     "band-gap": "violet-tint"
   }
 }

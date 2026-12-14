@@ -6,8 +6,8 @@ the colour of that hue (OKLCH, Björn Ottosson's) with that luminance and as muc
 step allows and sRGB can show. An anchor is a colour taken as it is instead: the logo's colours
 are printed on business cards.
 
-hues.json gives each hue a `hue` in degrees, or one per step; without one, the hue of its
-anchors. `chroma` and `luminance` override the step's own, for all steps (a number) or per step.
+hues.json gives each hue a `hue` in degrees, one per step, or the name of an anchor whose hue
+it takes; without one, the hue of its anchor, and a row with two anchors must say which. `chroma` and `luminance` override the step's own, for all steps (a number) or per step.
 """
 import json
 import math
@@ -131,11 +131,17 @@ def palette(definition):
             if anchor not in definition["anchors"]:
                 raise ValueError(f"{row['name']}: no anchor {anchor}")
             anchors[step] = definition["anchors"][anchor]
-        if "hue" in row:
+        if isinstance(row.get("hue"), str):
+            if row["hue"] not in definition["anchors"]:
+                raise ValueError(f"{row['name']}: no anchor {row['hue']}")
+            hues = {name: oklch(definition["anchors"][row["hue"]])[2] for name in names}
+        elif "hue" in row:
             hues = _per_step(row, "hue", names)
             missing = [name for name in names if name not in hues and name not in anchors]
             if missing:
                 raise ValueError(f"{row['name']}: no hue for {', '.join(missing)}")
+        elif len(set(anchors.values())) > 1:
+            raise ValueError(f"{row['name']}: two anchors, so its hue must name one")
         elif anchors:
             hues = {name: oklch(next(iter(anchors.values())))[2] for name in names}
         else:

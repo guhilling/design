@@ -154,6 +154,15 @@ class ThemesTest(unittest.TestCase):
         self.assertEqual(list(self.logo["light"]), list(self.logo["dark"]))
         self.assertEqual(list(self.logo["light"]), list(self.roles["logo"]["roles"]))
 
+    def test_a_theme_without_stripes_leaves_band_stripe_and_band_line_out(self):
+        theme = generate.filled({"light": {"band": "black", "accent": "logo-blue"},
+                                 "dark": {"band": "black", "accent": "light-blue", "band-line": "white"}})
+        self.assertEqual(theme["light"]["band-stripe"], "black")
+        self.assertEqual(theme["light"]["band-line"], "logo-blue")
+        self.assertEqual(theme["dark"]["band-line"], "white")
+        for name in ("hilling", "taskfest", "christmas", "sea", "wood", "high-contrast"):
+            self.assertNotIn("band-stripe", json.loads((generate.HERE / f"{name}.theme.json").read_text())["light"])
+
     def test_a_role_missing_from_a_theme_is_refused(self):
         roles = {"page": {"title": "The page", "roles": {"text": "text", "background": "the page"}}}
         theme = {"light": {"text": "black"}, "dark": {"text": "white", "background": "black"}}
