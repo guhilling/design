@@ -15,6 +15,10 @@ How themes.css selects (test_generate.py shows a whole example):
   gets every role; each other theme comes after it, and overrides it where data-theme names it.
 - Dark is the system's (@media (prefers-color-scheme: dark)) unless data-scheme="light" says
   otherwise, and data-scheme="dark" is dark whatever the system says.
+- The theme high-contrast is also a mode (#23): data-contrast="more" on <html> shows it over
+  whichever theme data-theme names, as its blocks come last. A site sets the attribute, from the
+  visitor's button or from @media (prefers-contrast: more); themes.css does not follow the system
+  by itself, so that a site turns the mode on when it is ready for it.
 """
 import json
 import pathlib
@@ -30,6 +34,7 @@ END = "<!-- themes:end -->"
 
 SCHEMES = ("light", "dark")
 DEFAULT = "hilling"
+CONTRAST = "high-contrast"
 LOGO = "logo"
 
 
@@ -44,12 +49,24 @@ def load(contrast_must_pass=True):
     themes = {name: json.loads((HERE / f"{name}{SUFFIX}").read_text()) for name in names}
     check(palette, roles, logo, themes)
     pairs = contrast.load()
-    problems = contrast.check_pairs(pairs, roles)
+    problems = contrast.check_pairs(pairs, roles) + check_strict(pairs, themes)
     if not problems and contrast_must_pass:
         problems = contrast.problems(palette, pairs, logo, themes)
     if problems:
         raise ValueError("\n".join(problems))
     return palette, roles, logo, themes
+
+
+def check_strict(pairs, themes):
+    """Refuses a strict theme that does not exist, and a high-contrast theme that is not strict:
+    either would let the mode ship with everyone's floors, unnoticed."""
+    strict, _ = contrast.strict_section(pairs)
+    problems = [f"pairs.json: the strict theme {name} does not exist"
+                for name in strict["themes"] if name not in themes]
+    if CONTRAST in themes and CONTRAST not in strict["themes"]:
+        problems.append(f"{CONTRAST} is the high-contrast mode, but pairs.json does not hold it "
+                        f"to the strict floors")
+    return problems
 
 
 def role_names(roles):
@@ -110,6 +127,9 @@ def css(palette, logo, themes):
                                  palette, theme))
         else:
             parts.append(schemes(name, f":root[data-theme='{name}']", palette, theme))
+    if CONTRAST in themes:
+        parts.append(schemes(f"{CONTRAST} as the mode, over every theme (#23).",
+                             ":root[data-contrast='more']", palette, themes[CONTRAST]))
     return "\n\n".join("\n".join(part) for part in parts) + "\n"
 
 
@@ -141,7 +161,7 @@ def tables(palette, roles, logo, themes):
         for group, members in roles.items():
             if group != LOGO:
                 parts += [f"#### {members['title']}", table(palette, roles, group, theme)]
-        parts += ["#### Contrast", contrast.table(palette, contrast.load(), logo, theme)]
+        parts += ["#### Contrast", contrast.table(palette, contrast.load(), logo, theme, name)]
     return "\n\n".join(parts)
 
 

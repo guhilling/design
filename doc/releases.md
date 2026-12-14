@@ -38,3 +38,4 @@ builds on install; `test_package.py` holds both.
 | v0.4.0 | `themes.json`: the themes as data, for hilling.it's backdrops (#7) |
 | v0.5.0 | the theme `taskfest`, for TaskFest (#14) |
 | v0.6.0 | the palette's steps: nine hues and the greys, five steps each, `<hue>-<step>` (#10) |
+| v0.7.0 | the themes `sea`, `wood`, `vfl` (#11), `christmas` (#12) and `high-contrast`, also a mode for `data-contrast="more"`, held to WCAG AAA (#23) |

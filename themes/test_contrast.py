@@ -76,6 +76,56 @@ class ContrastTest(unittest.TestCase):
     def test_an_exempt_pair_does_not_fail(self):
         self.assertEqual(self.bad("light", surface="white", border="white"), [])
 
+    def test_the_high_contrast_theme_is_held_to_wcag_aaa(self):
+        # hilling's grey text (5.8:1) passes everyone's 4.5:1, not the strict theme's 7:1.
+        hilling = self.themes["hilling"]
+        problems = contrast.problems(self.palette, self.pairs, self.logo, {"high-contrast": hilling})
+        self.assertIn("high-contrast, light: text-muted on background is 5.8:1, below 7.0:1 for text",
+                      problems)
+        self.assertEqual(contrast.problems(self.palette, self.pairs, self.logo, {"other": hilling}), [])
+
+    def test_a_strict_pair_is_no_longer_exempt_for_the_strict_theme(self):
+        # hilling's borders are exempt (1.1:1); the high-contrast theme's must reach 3:1.
+        problems = contrast.problems(self.palette, self.pairs, self.logo,
+                                     {"high-contrast": self.themes["hilling"]})
+        self.assertIn("high-contrast, light: border on background is 1.1:1, below 3.0:1 for border",
+                      problems)
+        checked, exempt, floors = contrast.rules(self.pairs, "high-contrast")
+        self.assertNotIn(("border", "background"), [(p["front"], p["back"]) for p in exempt])
+        self.assertEqual((floors["text"], floors["line"]), (7.0, 4.5))
+
+    def test_the_high_contrast_tables_show_its_floors(self):
+        table = contrast.table(self.palette, self.pairs, self.logo, self.themes["high-contrast"],
+                               "high-contrast")
+        self.assertIn("| `text` on `background` |  | 7.0:1 |", table)
+        self.assertIn("| `border` on `background` | lines and frames, which must be seen | 3.0:1 |", table)
+
+    def test_a_strict_floor_below_everyones_is_refused(self):
+        pairs = copy.deepcopy(self.pairs)
+        pairs["strict"]["floors"]["text"] = 3.0
+        self.assertEqual(contrast.check_pairs(pairs, self.roles),
+                         ["pairs.json: the strict floor text is below everyone's"])
+
+    def test_a_strict_pair_needs_a_known_role_and_floor(self):
+        pairs = copy.deepcopy(self.pairs)
+        pairs["strict"]["pairs"].append({"front": "bordr", "back": "background", "floor": "huge"})
+        self.assertEqual(contrast.check_pairs(pairs, self.roles), [
+            "pairs.json: unknown role bordr",
+            "pairs.json: the strict bordr on background has no floor huge",
+        ])
+
+    def test_a_strict_pair_already_checked_for_everyone_is_refused(self):
+        pairs = copy.deepcopy(self.pairs)
+        pairs["strict"]["pairs"].append({"front": "text", "back": "background", "floor": "text"})
+        self.assertEqual(contrast.check_pairs(pairs, self.roles),
+                         ["pairs.json: the strict text on background is checked for every theme already"])
+
+    def test_without_a_strict_section_every_theme_has_everyones_rules(self):
+        pairs = {key: value for key, value in self.pairs.items() if key != "strict"}
+        self.assertEqual(contrast.check_pairs(pairs, self.roles), [])
+        self.assertEqual(contrast.rules(pairs, "high-contrast"),
+                         (pairs["pairs"], pairs["exempt"], pairs["floors"]))
+
     def test_every_exemption_says_why_and_who_decided(self):
         for pair in self.pairs["exempt"]:
             with self.subTest(pair=pair):
