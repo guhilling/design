@@ -252,6 +252,41 @@ class ThemesTest(unittest.TestCase):
 }
 """)
 
+    def test_the_high_contrast_mode_comes_last_over_every_theme(self):
+        # data-contrast="more" shows high-contrast whatever data-theme names: its blocks come
+        # after every theme's, all of them in :where(), so the later one wins.
+        palette = {"white": "#ffffff", "black": "#000000"}
+        logo = {"light": {}, "dark": {}}
+        themes = {
+            "hilling": {"light": {"text": "black"}, "dark": {"text": "white"}},
+            "high-contrast": {"light": {"text": "black"}, "dark": {"text": "white"}},
+            "snow": {"light": {"text": "white"}, "dark": {"text": "black"}},
+        }
+        css = generate.css(palette, logo, themes)
+        mode = css.index("/* high-contrast as the mode, over every theme (#23). */")
+        self.assertGreater(mode, css.index("/* snow */"))
+        self.assertEqual(css[mode:], """\
+/* high-contrast as the mode, over every theme (#23). */
+:where(:root[data-contrast='more']) {
+  --color-text: #000000; /* black */
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-contrast='more']:not([data-scheme='light'])) {
+    --color-text: #ffffff; /* white */
+  }
+}
+
+:where(:root[data-contrast='more'][data-scheme='dark']) {
+  --color-text: #ffffff; /* white */
+}
+""")
+
+    def test_without_the_high_contrast_theme_there_is_no_mode(self):
+        themes = {"hilling": {"light": {"text": "black"}, "dark": {"text": "white"}}}
+        self.assertNotIn("data-contrast", generate.css({"black": "#000000", "white": "#ffffff"},
+                                                       {"light": {}, "dark": {}}, themes))
+
 
 if __name__ == "__main__":
     unittest.main()

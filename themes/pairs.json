@@ -57,6 +57,18 @@
      "reason": "the header's grey pill and round buttons: what they hold (text, icons) has its own floor against the pill",
      "decided": "Gunnar, 2026-12-13 (#4)"}
   ],
+  "strict": {
+    "themes": ["high-contrast"],
+    "why": "the high-contrast mode (#23): WCAG AAA, 7:1 for text and 4.5:1 for lines, and borders that are seen",
+    "floors": {
+      "text": 7.0,
+      "line": 4.5,
+      "border": 3.0
+    },
+    "pairs": [
+      {"front": "border", "back": "background", "floor": "border", "for": "lines and frames, which must be seen"}
+    ]
+  },
   "differ": [
     {"roles": ["error", "accent"], "reason": "an error must not look like the brand's accent"},
     {"roles": ["error", "link"], "reason": "an error must not look like a link"}

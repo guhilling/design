@@ -1,9 +1,10 @@
 # Architecture: palette, roles, themes
 
 > **Status (2026-12-14):** the palette with its steps (v0.6.0, #10, see
-> [palette/README.md](../palette/README.md)), the roles, the themes `hilling` and `taskfest` and the
-> contrast check exist (see [themes/README.md](../themes/README.md)); a theme still names palette
-> colours directly, until the first theme built on steps (#11). The rest of this page is the plan, tracked by the epic
+> [palette/README.md](../palette/README.md)), the roles, the contrast check and the themes exist
+> (see [themes/README.md](../themes/README.md)): `hilling` and `taskfest` on today's names, and on
+> the steps `sea`, `wood`, `vfl` (#11), `christmas` (#12) and `high-contrast`, which is also a mode
+> (#23). The rest of this page is the plan, tracked by the epic
 > [#1](https://github.com/guhilling/design/issues/1); each part says which issue builds it. Update
 > the page in the same pull request that builds a part.
 
@@ -15,8 +16,8 @@ today, and no theme can reach a site with text that is too faint to read.
 | Layer | File | Says | Who reads it |
 | --- | --- | --- | --- |
 | Palette | `palette/hues.json` → `palette/palette.json` | every colour, as **steps of a hue** (and today's names, until the sites have moved) | the generator |
-| Roles | `themes/roles.json` | the roles, by group; with #11 also which **step** each takes, per scheme: `accent` → `strong` (light), `light` (dark) | the generator |
-| Themes | `themes/<name>.theme.json` | which **hue** fills each group of roles: `accent` → blue | the generator |
+| Roles | `themes/roles.json` | the roles, by group, and what each is for | the generator |
+| Themes | `themes/<name>.theme.json` | which palette colour each role takes, per scheme; a new theme names **steps**: `accent` → `teal-strong` (light), `teal-light` (dark) | the generator |
 
 The generator writes `themes.css`: one block per theme and scheme, setting the roles as custom
 properties, `--color-<role>`; every selector is in `:where()`, so a site's own rule wins. It also
@@ -30,8 +31,10 @@ the system's.
 
 **What exists (#3)** is the last two layers in one: `themes/roles.json` names the roles by group,
 and a theme, `themes/hilling.theme.json`, gives each role a palette colour for each scheme. The palette
-has had its steps since #10; with the first theme built on them (#11) a theme names hues and
-`roles.json` the steps. The role names come from hilling.it's custom properties. A box,
+has had its steps since #10, and the themes since #11 name them. The plan had been that
+`roles.json` names the step and a theme only the hue; the first themes on steps showed that a theme
+picks the step per role too (Christmas has its boxes in `green-deep` with `yellow-light` in them),
+so a theme names the step, and the contract the steps keep is what makes that safe. The role names come from hilling.it's custom properties. A box,
 which shows the other scheme (hilling.it's cards), has roles of its own, `box-*`, which the site
 maps onto the page's roles inside the box, so that its drawings follow too. The navigation's and
 the footer's colours are roles (`nav-*`, `band-*`) for the same reason: a theme reaches them.
@@ -105,6 +108,25 @@ it; a new one is Gunnar's to decide. He approved the first three on 2026-12-12 a
 | `nav-hover` on `nav-pill` | 1.4:1 | the entry under the pointer: the pointer already marks it, and its text has its own floor |
 | `logo-it` on `logo-tld` | 2.6:1 | ".it" in the logo, whose colours never change |
 | `nav-pill` on `background` | 1.1:1, 18.8:1 | the header's pill and round buttons; what they hold has its own floor against the pill |
+
+**A strict theme** is held to stricter floors: `strict` in `pairs.json` names it, with WCAG AAA's
+7:1 for text and 4.5:1 for lines, and pairs of its own, which are then no longer exempt for it
+(its borders must reach 3:1). The theme `high-contrast` is the one (#23).
+
+## The high-contrast mode
+
+For visitors who need more contrast (#23, Gunnar, 2026-12-14): black, white, blue and yellow, no
+grey text, borders that are seen, and no red next to a green; red only for errors. It is a mode,
+not a theme a visitor picks for its look: `data-contrast="more"` on `<html>` shows `high-contrast`
+over whichever theme `data-theme` names, in light and dark, because its blocks come last in
+`themes.css`. It is also a theme of its own (`data-theme="high-contrast"`, and in `themes.json`),
+so a theme switch offers it and a site draws backdrops for it.
+
+`themes.css` does not follow the system by itself. A site sets the attribute, before the first
+paint, from a button beside the scheme switch or from `@media (prefers-contrast: more)` (macOS:
+Increase contrast). Windows' contrast themes set `forced-colors` instead, where the browser picks
+the colours itself; that needs nothing from a theme. A site turns the mode on when it is ready
+for it: hilling.it first on its staging site.
 
 ## How a site gets it
 

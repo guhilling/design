@@ -6,6 +6,9 @@ floor; the logo's roles count too. The exemptions are pairs that stay below a fl
 each with its reason and who decided it (a new one is Gunnar's to decide). Besides contrast, the
 roles under "differ" must be at least MIN_HUE_DISTANCE apart in hue (or one of them a grey and
 the other not), so that a red theme cannot show its errors in the brand's red. generate.py refuses to write themes.css while anything fails, and so does CI.
+
+A strict theme ("strict" in pairs.json: high-contrast, #23) is held to stricter floors, WCAG AAA's,
+and to pairs of its own, which are then no longer exempt for it.
 """
 import functools
 import importlib.util
@@ -58,6 +61,18 @@ def shown(value, floor=None):
     return f"{value:.1f}"
 
 
+def rules(pairs, name):
+    """The pairs, the exemptions and the floors a theme is held to: everyone's, and for a strict
+    theme its stricter floors and its own pairs, which are then no longer exempt for it."""
+    strict = pairs.get("strict", {})
+    if name not in strict.get("themes", []):
+        return pairs["pairs"], pairs["exempt"], pairs["floors"]
+    own = {(p["front"], p["back"]) for p in strict["pairs"]}
+    return (pairs["pairs"] + strict["pairs"],
+            [p for p in pairs["exempt"] if (p["front"], p["back"]) not in own],
+            {**pairs["floors"], **strict["floors"]})
+
+
 def check_pairs(pairs, roles):
     """What is wrong with pairs.json itself: unknown roles or floors, a pair both checked and
     exempt, an exemption without its reason or decision."""
@@ -67,16 +82,28 @@ def check_pairs(pairs, roles):
               for p in pairs["exempt"] if not {"front", "back"} <= set(p)]
     shape += [f"pairs.json: a differ rule needs two roles and a reason: {rule}"
               for rule in pairs["differ"] if len(rule.get("roles", [])) != 2 or not rule.get("reason")]
+    strict = pairs.get("strict")
+    if strict is not None:
+        shape += [f"pairs.json: strict needs {key}" for key in ("themes", "floors", "pairs", "why")
+                  if key not in strict]
+        shape += [f"pairs.json: a strict pair needs front, back and floor: {p}"
+                  for p in strict.get("pairs", []) if not {"front", "back", "floor"} <= set(p)]
     if shape:
         return shape
     known = {role for group in roles.values() for role in group["roles"]}
-    named = ([p["front"] for p in pairs["pairs"] + pairs["exempt"]]
-             + [p["back"] for p in pairs["pairs"] + pairs["exempt"]]
+    strict = pairs.get("strict", {"pairs": [], "floors": {}})
+    named = ([p["front"] for p in pairs["pairs"] + pairs["exempt"] + strict["pairs"]]
+             + [p["back"] for p in pairs["pairs"] + pairs["exempt"] + strict["pairs"]]
              + [role for rule in pairs["differ"] for role in rule["roles"]])
     problems = [f"pairs.json: unknown role {role}" for role in dict.fromkeys(named)
                 if role not in known]
     problems += [f"pairs.json: {p['front']} on {p['back']} has no floor {p['floor']}"
                  for p in pairs["pairs"] if p["floor"] not in pairs["floors"]]
+    problems += [f"pairs.json: the strict {p['front']} on {p['back']} has no floor {p['floor']}"
+                 for p in strict["pairs"] if p["floor"] not in {**pairs["floors"], **strict["floors"]}]
+    problems += [f"pairs.json: the strict floor {floor} is below everyone's"
+                 for floor, value in strict["floors"].items()
+                 if value < pairs["floors"].get(floor, 0)]
     checked = {(p["front"], p["back"]) for p in pairs["pairs"]}
     problems += [f"pairs.json: {p['front']} on {p['back']} is both checked and exempt"
                  for p in pairs["exempt"] if (p["front"], p["back"]) in checked]
@@ -94,10 +121,11 @@ def problems(palette, pairs, logo, themes):
     """Every pair below its floor and every pair of roles that should differ but does not."""
     found = []
     for name, theme in themes.items():
+        checked, _, floors = rules(pairs, name)
         for scheme in ("light", "dark"):
             values = colours(palette, logo, theme, scheme)
-            for p in pairs["pairs"]:
-                floor = pairs["floors"][p["floor"]]
+            for p in checked:
+                floor = floors[p["floor"]]
                 value = ratio(values[p["front"]], values[p["back"]])
                 if value < floor:
                     found.append(f"{name}, {scheme}: {p['front']} on {p['back']} is {shown(value, floor)}:1, "
@@ -111,17 +139,18 @@ def problems(palette, pairs, logo, themes):
     return found
 
 
-def table(palette, pairs, logo, theme):
+def table(palette, pairs, logo, theme, name=None):
     """The pairs of one theme with their ratios, light and dark, the exemptions after them."""
+    checked, exempt, floors = rules(pairs, name)
     light = colours(palette, logo, theme, "light")
     dark = colours(palette, logo, theme, "dark")
     rows = ["| Pair | For | Floor | Light | Dark |", "| --- | --- | --- | --- | --- |"]
-    for p in pairs["pairs"]:
-        floor = pairs["floors"][p["floor"]]
+    for p in checked:
+        floor = floors[p["floor"]]
         rows.append(f"| `{p['front']}` on `{p['back']}` | {p.get('for', '')} | {floor:.1f}:1 "
                     f"| {shown(ratio(light[p['front']], light[p['back']]))}:1 "
                     f"| {shown(ratio(dark[p['front']], dark[p['back']]))}:1 |")
-    for p in pairs["exempt"]:
+    for p in exempt:
         rows.append(f"| `{p['front']}` on `{p['back']}` | exempt: {p['reason']} ({p['decided']}) "
                     f"| none | {shown(ratio(light[p['front']], light[p['back']]))}:1 "
                     f"| {shown(ratio(dark[p['front']], dark[p['back']]))}:1 |")
@@ -132,7 +161,7 @@ def main():
     import generate
     palette, roles, logo, themes = generate.load(contrast_must_pass=False)
     for name, theme in themes.items():
-        print(f"{name}\n{table(palette, load(), logo, theme)}\n")
+        print(f"{name}\n{table(palette, load(), logo, theme, name)}\n")
 
 
 if __name__ == "__main__":
