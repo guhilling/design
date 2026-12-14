@@ -72,6 +72,14 @@ class DefinitionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "test: no hue"):
             steps.palette(self.define())
 
+    def test_a_hue_for_only_some_steps_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "test: no hue for tint, light, soft, deep"):
+            steps.palette(self.define(hue={"strong": 30}))
+
+    def test_an_anchor_for_every_step_is_named_per_step(self):
+        self.assertEqual(steps.anchored({"name": "test", "anchors": "logo-blue"}, ["tint", "strong"]),
+                         {"tint": "logo-blue", "strong": "logo-blue"})
+
     def test_without_its_own_hue_a_row_takes_its_anchors(self):
         colours = steps.palette(self.define(anchors={"strong": "logo-blue"}))
         self.assertEqual(colours["test-strong"], "#0067a6")
@@ -85,17 +93,15 @@ class PaletteTest(unittest.TestCase):
         self.colours = steps.palette(self.definition)
         self.names = [step["name"] for step in self.definition["steps"]]
 
-    def colour(self, hue, against):
-        return {"white": "#ffffff", "black": "#000000"}.get(against) or self.colours[f"{hue}-{against}"]
-
     def test_every_step_of_every_hue_meets_its_contract(self):
         for hue in self.definition["hues"]:
             for step in self.definition["steps"]:
                 for term in step["contract"]:
                     with self.subTest(hue=hue["name"], step=step["name"], on=term["on"]):
+                        # Unrounded: 5.996:1 misses a floor of 6:1.
                         ratio = steps.ratio(self.colours[f"{hue['name']}-{step['name']}"],
-                                            self.colour(hue["name"], term["on"]))
-                        self.assertGreaterEqual(round(ratio, 2), term["ratio"])
+                                            steps.against(self.colours, hue["name"], term["on"]))
+                        self.assertGreaterEqual(ratio, term["ratio"])
 
     def test_the_anchors_are_exact(self):
         self.assertEqual(self.colours["orange-soft"], "#f28b4b")
@@ -138,6 +144,7 @@ class PaletteTest(unittest.TestCase):
     def test_the_red_and_the_orange_are_30_degrees_apart_where_a_dark_page_shows_errors(self):
         # A theme's error on dark pages is light; on light pages strong, where the red is sRGB
         # red's own hue and an orange theme needs another error colour (doc/architecture.md).
+        # OKLCH's hue, which themes/contrast.py measures too.
         def apart(step):
             gap = abs(steps.oklch(self.colours[f"red-{step}"])[2] - steps.oklch(self.colours[f"orange-{step}"])[2])
             return min(gap, 360 - gap)

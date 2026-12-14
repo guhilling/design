@@ -37,3 +37,4 @@ builds on install; `test_package.py` holds both.
 | v0.3.0 | the contrast check: no theme below a floor reaches `themes.css` (#4) |
 | v0.4.0 | `themes.json`: the themes as data, for hilling.it's backdrops (#7) |
 | v0.5.0 | the theme `taskfest`, for TaskFest (#14) |
+| v0.6.0 | the palette's steps: nine hues and the greys, five steps each, `<hue>-<step>` (#10) |

@@ -68,7 +68,7 @@ orange are `soft`), and the VfL Osnabrück's violet, a `strong` for a theme of i
 anchor takes the anchor's hue in every step.
 
 The hues are Gunnar's (2026-12-14): red, orange, yellow, green, emerald, teal, blue, violet,
-magenta, and the greys, which have no tint. Two of them turn within their row:
+magenta, and the greys, which have no hue. Two of them turn within their row:
 
 - **Yellow** goes from 100° to 74° as it darkens. No bright yellow reaches 4.5:1 on white, and a
   dark yellow of one hue reads as olive; turned toward gold it reads ochre.
@@ -88,7 +88,8 @@ what the site's colour page and the accessibility rules it follows measure.
 One more kind of rule besides contrast: roles that must **differ**, `error` from `accent` and
 from `link`, so that a red theme cannot show its errors in the brand's red. Two roles differ when
 their hues are at least 30° apart, or when one is a grey and the other is not: the error red
-`#b42318` and the logo's orange, darkened (`#be510e`), are 19° apart and read alike. The palette's
+`#b42318` and the logo's orange, darkened (`#be510e`), are 16° apart and read alike. The hue is
+OKLCH's, as in the palette. The palette's
 `red-strong` and `orange-strong` are 21° apart, so a theme whose accent is orange takes its errors
 on light pages from another hue (magenta, say); on dark pages, where errors are `light`, red and
 orange are 32° apart.

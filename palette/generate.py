@@ -69,14 +69,11 @@ def groups(palette):
 
 
 def luminance(colour):
-    channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    channels = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
-    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+    return steps.luminance(colour)
 
 
 def contrast(a, b):
-    high, low = sorted([luminance(a), luminance(b)], reverse=True)
-    return f"{(high + 0.05) / (low + 0.05):.1f}"
+    return f"{steps.ratio(a, b):.1f}"
 
 
 def css(palette):
@@ -122,7 +119,7 @@ def overview(definition, colours, aliases):
     label, column, row = 150, 130, 96
     names = [step["name"] for step in definition["steps"]]
     rows = groups(aliases)
-    width = label + column * max(len(names), *(len(members) for members in rows.values())) + 10
+    width = label + column * max([len(names)] + [len(members) for members in rows.values()]) + 10
     heading = 40
     height = heading + 36 + row * len(definition["hues"]) + heading + row * len(rows) + 10
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
@@ -132,14 +129,13 @@ def overview(definition, colours, aliases):
     for j, name in enumerate(names):
         parts.append(f'<text x="{label + column * j}" y="{y + 16}" font-size="13" font-weight="600" {TEXT}>{name}</text>')
     y += 36
-    anchors = {v: k for k, v in definition["anchors"].items()}
     for hue in definition["hues"]:
         parts.append(f'<text x="16" y="{y + 28}" font-size="15" font-weight="600" {TEXT}>{hue["name"]}</text>')
+        anchors = steps.anchored(hue, names)
         for j, name in enumerate(names):
             colour = colours[f"{hue['name']}-{name}"]
-            anchor = name in hue.get("anchors", {})
             _swatches(parts, label + column * j, y, colour,
-                      [(12, colour + (f" · {anchors[colour]}" if anchor else ""))])
+                      [(12, colour + (f" · {anchors[name]}" if name in anchors else ""))])
         y += row
     parts.append(f'<text x="16" y="{y + 28}" font-size="18" font-weight="700" {TEXT}>Today’s names</text>')
     y += heading
@@ -173,14 +169,14 @@ def steps_tables(definition, colours):
     """The steps, a row for each hue; what each step is for, its contract and the lowest ratio
     any hue has; and why a hue is as it is."""
     names = [step["name"] for step in definition["steps"]]
-    anchors = {v: k for k, v in definition["anchors"].items()}
     rows = ["| | " + " | ".join(f"`{name}`" for name in names) + " |",
             "| --- |" + " --- |" * len(names)]
     for hue in definition["hues"]:
         cells = []
+        anchors = steps.anchored(hue, names)
         for name in names:
             colour = colours[f"{hue['name']}-{name}"]
-            mark = f" {anchors[colour]}" if name in hue.get("anchors", {}) else ""
+            mark = f" {anchors[name]}" if name in anchors else ""
             cells.append(f"![{colour}](swatches/{hue['name']}-{name}.svg) `{colour}`{mark}")
         rows.append(f"| **{hue['name']}** | " + " | ".join(cells) + " |")
     contract = ["| Step | Luminance | For | Contract | Lowest |", "| --- | --- | --- | --- | --- |"]
@@ -189,8 +185,7 @@ def steps_tables(definition, colours):
         for term in step["contract"]:
             terms.append(f"≥ {term['ratio']:g}:1 on {_against(term)}")
             worst = min((steps.ratio(colours[f"{hue['name']}-{step['name']}"],
-                                     {"white": "#ffffff", "black": "#000000"}.get(term["on"])
-                                     or colours[f"{hue['name']}-{term['on']}"]), hue["name"])
+                                     steps.against(colours, hue["name"], term["on"])), hue["name"])
                         for hue in definition["hues"])
             lowest.append(f"{worst[0]:.2f}:1 ({worst[1]})")
         contract.append(f"| `{step['name']}` | {step['luminance']:g} | {step['for']} "

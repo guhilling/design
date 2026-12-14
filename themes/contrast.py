@@ -7,7 +7,6 @@ each with its reason and who decided it (a new one is Gunnar's to decide). Besid
 roles under "differ" must be at least MIN_HUE_DISTANCE apart in hue (or one of them a grey and
 the other not), so that a red theme cannot show its errors in the brand's red. generate.py refuses to write themes.css while anything fails, and so does CI.
 """
-import colorsys
 import functools
 import importlib.util
 import json
@@ -21,7 +20,7 @@ _spec = importlib.util.spec_from_file_location("palette_generate",
 _palette = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_palette)
 GREYS = _palette.GREYS
-MIN_HUE_DISTANCE = 30  # degrees; red #b42318 and the dark orange #be510e are 19 apart
+MIN_HUE_DISTANCE = 30  # degrees in OKLCH; red #b42318 and the dark orange #be510e are 16 apart
 
 
 @functools.cache
@@ -30,11 +29,11 @@ def load():
 
 
 def hue(colour):
-    """The hue in degrees, or None for a grey (as the palette's overview groups them)."""
+    """The hue in degrees, OKLCH's as the palette's steps are solved (palette/steps.py), or None
+    for a grey (as the palette's overview groups them)."""
     if _palette.group(colour) == GREYS:
         return None
-    r, g, b = (int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
-    return colorsys.rgb_to_hls(r, g, b)[0] * 360
+    return _palette.steps.oklch(colour)[2]
 
 
 def hue_distance(a, b):

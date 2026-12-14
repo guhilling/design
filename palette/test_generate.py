@@ -49,6 +49,10 @@ class PaletteTest(unittest.TestCase):
         self.assertEqual(generate.overview(self.definition, self.colours, self.aliases),
                          (generate.HERE / "overview.svg").read_text())
 
+    def test_the_overview_needs_no_aliases(self):
+        # Today's names go once the sites have moved to the steps.
+        self.assertIn("The steps", generate.overview(self.definition, self.colours, {}))
+
     def test_a_colour_is_grouped_by_its_hue(self):
         self.assertEqual(generate.group("#ffffff"), "White and greys")
         self.assertEqual(generate.group("#656565"), "White and greys")

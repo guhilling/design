@@ -111,18 +111,31 @@ def _per_step(row, key, names):
     return given
 
 
+def anchored(row, names):
+    """The anchor's name for each step of the row that has one."""
+    return _per_step(row, "anchors", names)
+
+
+def against(colours, hue, on):
+    """What a contract term is measured on: white, black, or another step of the same hue."""
+    return {"white": "#ffffff", "black": "#000000"}.get(on) or colours[f"{hue}-{on}"]
+
+
 def palette(definition):
     """Every hue's steps, `<hue>-<step>`, in hues.json's order."""
     names = [step["name"] for step in definition["steps"]]
     colours = {}
     for row in definition["hues"]:
         anchors = {}
-        for step, anchor in _per_step(row, "anchors", names).items():
+        for step, anchor in anchored(row, names).items():
             if anchor not in definition["anchors"]:
                 raise ValueError(f"{row['name']}: no anchor {anchor}")
             anchors[step] = definition["anchors"][anchor]
         if "hue" in row:
             hues = _per_step(row, "hue", names)
+            missing = [name for name in names if name not in hues and name not in anchors]
+            if missing:
+                raise ValueError(f"{row['name']}: no hue for {', '.join(missing)}")
         elif anchors:
             hues = {name: oklch(next(iter(anchors.values())))[2] for name in names}
         else:
