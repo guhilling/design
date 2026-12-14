@@ -38,7 +38,7 @@
     {"front": "band-text", "back": "band", "floor": "text"},
     {"front": "band-muted", "back": "band", "floor": "text"},
     {"front": "accent", "back": "band", "floor": "line", "for": "the band's top line"},
-    {"front": "logo-name", "back": "background", "floor": "line", "for": "\"hilling\" in the header; large, so 3:1"}
+    {"front": "logo-name", "back": "background", "floor": "line", "for": "\"hilling\" in the header; large, so a line's floor"}
   ],
   "exempt": [
     {"front": "surface", "back": "background",
@@ -59,14 +59,16 @@
   ],
   "strict": {
     "themes": ["high-contrast"],
-    "why": "the high-contrast mode (#23): WCAG AAA, 7:1 for text and 4.5:1 for lines, and borders that are seen",
+    "why": "the high-contrast mode (#23): WCAG AAA's 7:1 for text (1.4.6); 4.5:1 for lines and shapes, our own choice, as AAA asks nothing more of them; and what holds controls or lines must be seen, 3:1",
     "floors": {
       "text": 7.0,
       "line": 4.5,
       "border": 3.0
     },
     "pairs": [
-      {"front": "border", "back": "background", "floor": "border", "for": "lines and frames, which must be seen"}
+      {"front": "border", "back": "background", "floor": "border", "for": "lines and frames, which must be seen"},
+      {"front": "box-border", "back": "box-surface", "floor": "border", "for": "lines in a box, which must be seen"},
+      {"front": "nav-pill", "back": "background", "floor": "border", "for": "the header's pill and round buttons, which must be seen"}
     ]
   },
   "differ": [

@@ -293,7 +293,7 @@
   --color-frame-text-muted: #3f3f3f; /* grey-deep */
   --color-box-surface: #000000; /* black */
   --color-box-background: #000000; /* black */
-  --color-box-border: #000000; /* black */
+  --color-box-border: #a4a4a4; /* grey-soft */
   --color-box-text: #ffffff; /* white */
   --color-box-text-muted: #ffffff; /* white */
   --color-box-heading: #ffffff; /* white */
@@ -302,11 +302,11 @@
   --color-box-accent: #f0cd1e; /* yellow-light */
   --color-box-pill: #f0cd1e; /* yellow-light */
   --color-box-on-pill: #000000; /* black */
-  --color-nav-pill: #ededed; /* grey-tint */
-  --color-nav-text: #000000; /* black */
-  --color-nav-current: #000000; /* black */
-  --color-nav-on-current: #ffffff; /* white */
-  --color-nav-hover: #f0cd1e; /* yellow-light */
+  --color-nav-pill: #000000; /* black */
+  --color-nav-text: #ffffff; /* white */
+  --color-nav-current: #f0cd1e; /* yellow-light */
+  --color-nav-on-current: #000000; /* black */
+  --color-nav-hover: #a3d4ff; /* blue-light */
   --color-nav-on-hover: #000000; /* black */
   --color-band: #ededed; /* grey-tint */
   --color-band-text: #000000; /* black */
@@ -334,7 +334,7 @@
     --color-frame-text-muted: #3f3f3f; /* grey-deep */
     --color-box-surface: #ffffff; /* white */
     --color-box-background: #ffffff; /* white */
-    --color-box-border: #ffffff; /* white */
+    --color-box-border: #616161; /* grey-strong */
     --color-box-text: #000000; /* black */
     --color-box-text-muted: #000000; /* black */
     --color-box-heading: #000000; /* black */
@@ -375,7 +375,7 @@
   --color-frame-text-muted: #3f3f3f; /* grey-deep */
   --color-box-surface: #ffffff; /* white */
   --color-box-background: #ffffff; /* white */
-  --color-box-border: #ffffff; /* white */
+  --color-box-border: #616161; /* grey-strong */
   --color-box-text: #000000; /* black */
   --color-box-text-muted: #000000; /* black */
   --color-box-heading: #000000; /* black */
@@ -908,7 +908,7 @@
   --color-frame-text-muted: #3f3f3f; /* grey-deep */
   --color-box-surface: #000000; /* black */
   --color-box-background: #000000; /* black */
-  --color-box-border: #000000; /* black */
+  --color-box-border: #a4a4a4; /* grey-soft */
   --color-box-text: #ffffff; /* white */
   --color-box-text-muted: #ffffff; /* white */
   --color-box-heading: #ffffff; /* white */
@@ -917,11 +917,11 @@
   --color-box-accent: #f0cd1e; /* yellow-light */
   --color-box-pill: #f0cd1e; /* yellow-light */
   --color-box-on-pill: #000000; /* black */
-  --color-nav-pill: #ededed; /* grey-tint */
-  --color-nav-text: #000000; /* black */
-  --color-nav-current: #000000; /* black */
-  --color-nav-on-current: #ffffff; /* white */
-  --color-nav-hover: #f0cd1e; /* yellow-light */
+  --color-nav-pill: #000000; /* black */
+  --color-nav-text: #ffffff; /* white */
+  --color-nav-current: #f0cd1e; /* yellow-light */
+  --color-nav-on-current: #000000; /* black */
+  --color-nav-hover: #a3d4ff; /* blue-light */
   --color-nav-on-hover: #000000; /* black */
   --color-band: #ededed; /* grey-tint */
   --color-band-text: #000000; /* black */
@@ -949,7 +949,7 @@
     --color-frame-text-muted: #3f3f3f; /* grey-deep */
     --color-box-surface: #ffffff; /* white */
     --color-box-background: #ffffff; /* white */
-    --color-box-border: #ffffff; /* white */
+    --color-box-border: #616161; /* grey-strong */
     --color-box-text: #000000; /* black */
     --color-box-text-muted: #000000; /* black */
     --color-box-heading: #000000; /* black */
@@ -990,7 +990,7 @@
   --color-frame-text-muted: #3f3f3f; /* grey-deep */
   --color-box-surface: #ffffff; /* white */
   --color-box-background: #ffffff; /* white */
-  --color-box-border: #ffffff; /* white */
+  --color-box-border: #616161; /* grey-strong */
   --color-box-text: #000000; /* black */
   --color-box-text-muted: #000000; /* black */
   --color-box-heading: #000000; /* black */

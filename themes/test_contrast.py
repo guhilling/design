@@ -114,6 +114,18 @@ class ContrastTest(unittest.TestCase):
             "pairs.json: the strict bordr on background has no floor huge",
         ])
 
+    def test_a_strict_pair_already_checked_for_everyone_is_refused(self):
+        pairs = copy.deepcopy(self.pairs)
+        pairs["strict"]["pairs"].append({"front": "text", "back": "background", "floor": "text"})
+        self.assertEqual(contrast.check_pairs(pairs, self.roles),
+                         ["pairs.json: the strict text on background is checked for every theme already"])
+
+    def test_without_a_strict_section_every_theme_has_everyones_rules(self):
+        pairs = {key: value for key, value in self.pairs.items() if key != "strict"}
+        self.assertEqual(contrast.check_pairs(pairs, self.roles), [])
+        self.assertEqual(contrast.rules(pairs, "high-contrast"),
+                         (pairs["pairs"], pairs["exempt"], pairs["floors"]))
+
     def test_every_exemption_says_why_and_who_decided(self):
         for pair in self.pairs["exempt"]:
             with self.subTest(pair=pair):

@@ -49,12 +49,24 @@ def load(contrast_must_pass=True):
     themes = {name: json.loads((HERE / f"{name}{SUFFIX}").read_text()) for name in names}
     check(palette, roles, logo, themes)
     pairs = contrast.load()
-    problems = contrast.check_pairs(pairs, roles)
+    problems = contrast.check_pairs(pairs, roles) + check_strict(pairs, themes)
     if not problems and contrast_must_pass:
         problems = contrast.problems(palette, pairs, logo, themes)
     if problems:
         raise ValueError("\n".join(problems))
     return palette, roles, logo, themes
+
+
+def check_strict(pairs, themes):
+    """Refuses a strict theme that does not exist, and a high-contrast theme that is not strict:
+    either would let the mode ship with everyone's floors, unnoticed."""
+    strict, _ = contrast.strict_section(pairs)
+    problems = [f"pairs.json: the strict theme {name} does not exist"
+                for name in strict["themes"] if name not in themes]
+    if CONTRAST in themes and CONTRAST not in strict["themes"]:
+        problems.append(f"{CONTRAST} is the high-contrast mode, but pairs.json does not hold it "
+                        f"to the strict floors")
+    return problems
 
 
 def role_names(roles):

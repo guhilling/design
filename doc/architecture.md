@@ -110,13 +110,16 @@ it; a new one is Gunnar's to decide. He approved the first three on 2026-12-12 a
 | `nav-pill` on `background` | 1.1:1, 18.8:1 | the header's pill and round buttons; what they hold has its own floor against the pill |
 
 **A strict theme** is held to stricter floors: `strict` in `pairs.json` names it, with WCAG AAA's
-7:1 for text and 4.5:1 for lines, and pairs of its own, which are then no longer exempt for it
-(its borders must reach 3:1). The theme `high-contrast` is the one (#23).
+7:1 for text (1.4.6) and 4.5:1 for lines and shapes, our own choice, as AAA asks nothing more of
+them; and with pairs of its own, which are then no longer exempt for it: its borders, the lines in
+a box and the header's pill must reach 3:1. The theme `high-contrast` is the one (#23);
+`generate.py` refuses a strict theme that does not exist, and a `high-contrast` that is not strict.
 
 ## The high-contrast mode
 
-For visitors who need more contrast (#23, Gunnar, 2026-12-14): black, white, blue and yellow, no
-grey text, borders that are seen, and no red next to a green; red only for errors. It is a mode,
+For visitors who need more contrast (#23, Gunnar, 2026-12-14): black, white, blue and yellow;
+secondary text in a grey near black or white, at 7:1 like all text; borders that are seen; and no
+red next to a green, red only for errors. It is a mode,
 not a theme a visitor picks for its look: `data-contrast="more"` on `<html>` shows `high-contrast`
 over whichever theme `data-theme` names, in light and dark, because its blocks come last in
 `themes.css`. It is also a theme of its own (`data-theme="high-contrast"`, and in `themes.json`),
@@ -126,7 +129,9 @@ so a theme switch offers it and a site draws backdrops for it.
 paint, from a button beside the scheme switch or from `@media (prefers-contrast: more)` (macOS:
 Increase contrast). Windows' contrast themes set `forced-colors` instead, where the browser picks
 the colours itself; that needs nothing from a theme. A site turns the mode on when it is ready
-for it: hilling.it first on its staging site.
+for it: hilling.it first on its staging site. `themes.json` has no entry for the mode, only the
+theme: what a site draws for a theme (hilling.it's backdrops) was checked against that theme's
+colours, not the mode's, so a site drops such artwork while the mode is on.
 
 ## How a site gets it
 

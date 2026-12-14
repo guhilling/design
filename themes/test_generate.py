@@ -282,6 +282,17 @@ class ThemesTest(unittest.TestCase):
 }
 """)
 
+    def test_a_strict_theme_that_does_not_exist_is_refused(self):
+        # A typo would hold nothing to the strict floors, and the mode would ship unchecked.
+        pairs = {"floors": {}, "strict": {"themes": ["high-contrst"]}}
+        self.assertEqual(generate.check_strict(pairs, {"hilling": {}, "high-contrast": {}}), [
+            "pairs.json: the strict theme high-contrst does not exist",
+            "high-contrast is the high-contrast mode, but pairs.json does not hold it to the strict floors",
+        ])
+
+    def test_the_repositorys_high_contrast_theme_is_strict(self):
+        self.assertEqual(generate.check_strict(generate.contrast.load(), self.themes), [])
+
     def test_without_the_high_contrast_theme_there_is_no_mode(self):
         themes = {"hilling": {"light": {"text": "black"}, "dark": {"text": "white"}}}
         self.assertNotIn("data-contrast", generate.css({"black": "#000000", "white": "#ffffff"},

@@ -61,16 +61,22 @@ def shown(value, floor=None):
     return f"{value:.1f}"
 
 
+def strict_section(pairs):
+    """pairs.json's strict section, empty where there is none, and the floors it holds its
+    themes to: everyone's, with its own over them."""
+    strict = {"themes": [], "floors": {}, "pairs": [], **pairs.get("strict", {})}
+    return strict, {**pairs["floors"], **strict["floors"]}
+
+
 def rules(pairs, name):
     """The pairs, the exemptions and the floors a theme is held to: everyone's, and for a strict
     theme its stricter floors and its own pairs, which are then no longer exempt for it."""
-    strict = pairs.get("strict", {})
-    if name not in strict.get("themes", []):
+    strict, floors = strict_section(pairs)
+    if name not in strict["themes"]:
         return pairs["pairs"], pairs["exempt"], pairs["floors"]
     own = {(p["front"], p["back"]) for p in strict["pairs"]}
     return (pairs["pairs"] + strict["pairs"],
-            [p for p in pairs["exempt"] if (p["front"], p["back"]) not in own],
-            {**pairs["floors"], **strict["floors"]})
+            [p for p in pairs["exempt"] if (p["front"], p["back"]) not in own], floors)
 
 
 def check_pairs(pairs, roles):
@@ -91,7 +97,7 @@ def check_pairs(pairs, roles):
     if shape:
         return shape
     known = {role for group in roles.values() for role in group["roles"]}
-    strict = pairs.get("strict", {"pairs": [], "floors": {}})
+    strict, strict_floors = strict_section(pairs)
     named = ([p["front"] for p in pairs["pairs"] + pairs["exempt"] + strict["pairs"]]
              + [p["back"] for p in pairs["pairs"] + pairs["exempt"] + strict["pairs"]]
              + [role for rule in pairs["differ"] for role in rule["roles"]])
@@ -100,11 +106,13 @@ def check_pairs(pairs, roles):
     problems += [f"pairs.json: {p['front']} on {p['back']} has no floor {p['floor']}"
                  for p in pairs["pairs"] if p["floor"] not in pairs["floors"]]
     problems += [f"pairs.json: the strict {p['front']} on {p['back']} has no floor {p['floor']}"
-                 for p in strict["pairs"] if p["floor"] not in {**pairs["floors"], **strict["floors"]}]
+                 for p in strict["pairs"] if p["floor"] not in strict_floors]
     problems += [f"pairs.json: the strict floor {floor} is below everyone's"
                  for floor, value in strict["floors"].items()
                  if value < pairs["floors"].get(floor, 0)]
     checked = {(p["front"], p["back"]) for p in pairs["pairs"]}
+    problems += [f"pairs.json: the strict {p['front']} on {p['back']} is checked for every theme "
+                 f"already" for p in strict["pairs"] if (p["front"], p["back"]) in checked]
     problems += [f"pairs.json: {p['front']} on {p['back']} is both checked and exempt"
                  for p in pairs["exempt"] if (p["front"], p["back"]) in checked]
     problems += [f"pairs.json: the exemption {p['front']} on {p['back']} needs a reason and who "
@@ -139,7 +147,7 @@ def problems(palette, pairs, logo, themes):
     return found
 
 
-def table(palette, pairs, logo, theme, name=None):
+def table(palette, pairs, logo, theme, name):
     """The pairs of one theme with their ratios, light and dark, the exemptions after them."""
     checked, exempt, floors = rules(pairs, name)
     light = colours(palette, logo, theme, "light")

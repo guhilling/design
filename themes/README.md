@@ -178,7 +178,7 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `band-text` on `band` |  | 4.5:1 | 18.8:1 | 18.8:1 |
 | `band-muted` on `band` |  | 4.5:1 | 8.9:1 | 8.9:1 |
 | `accent` on `band` | the band's top line | 3.0:1 | 3.5:1 | 13.8:1 |
-| `logo-name` on `background` | "hilling" in the header; large, so 3:1 | 3.0:1 | 6.0:1 | 21.0:1 |
+| `logo-name` on `background` | "hilling" in the header; large, so a line's floor | 3.0:1 | 6.0:1 | 21.0:1 |
 | `surface` on `background` | exempt: the quiet grey of code blocks, which no text or control depends on (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.1:1 | 1.8:1 |
 | `border` on `background` | exempt: the quiet grey of lines and frames; a form field's edge, which must be seen, is text-muted (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.1:1 | 1.8:1 |
 | `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 1.4:1 | 1.4:1 |
@@ -287,7 +287,7 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `band-text` on `band` |  | 4.5:1 | 17.9:1 | 17.9:1 |
 | `band-muted` on `band` |  | 4.5:1 | 13.3:1 | 13.3:1 |
 | `accent` on `band` | the band's top line | 3.0:1 | 3.4:1 | 13.5:1 |
-| `logo-name` on `background` | "hilling" in the header; large, so 3:1 | 3.0:1 | 6.0:1 | 21.0:1 |
+| `logo-name` on `background` | "hilling" in the header; large, so a line's floor | 3.0:1 | 6.0:1 | 21.0:1 |
 | `surface` on `background` | exempt: the quiet grey of code blocks, which no text or control depends on (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.2:1 | 2.0:1 |
 | `border` on `background` | exempt: the quiet grey of lines and frames; a form field's edge, which must be seen, is text-muted (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.2:1 | 2.0:1 |
 | `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 1.3:1 | 1.3:1 |
@@ -328,7 +328,7 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | --- | --- | --- | --- |
 | `--color-box-surface` | a box: cards and the course list, in the other scheme | ![#000000](../palette/swatches/black.svg) `black` | ![#ffffff](../palette/swatches/white.svg) `white` |
 | `--color-box-background` | a drawing's panels in a box | ![#000000](../palette/swatches/black.svg) `black` | ![#ffffff](../palette/swatches/white.svg) `white` |
-| `--color-box-border` | lines in a box | ![#000000](../palette/swatches/black.svg) `black` | ![#ffffff](../palette/swatches/white.svg) `white` |
+| `--color-box-border` | lines in a box | ![#a4a4a4](../palette/swatches/grey-soft.svg) `grey-soft` | ![#616161](../palette/swatches/grey-strong.svg) `grey-strong` |
 | `--color-box-text` | text in a box | ![#ffffff](../palette/swatches/white.svg) `white` | ![#000000](../palette/swatches/black.svg) `black` |
 | `--color-box-text-muted` | secondary text in a box | ![#ffffff](../palette/swatches/white.svg) `white` | ![#000000](../palette/swatches/black.svg) `black` |
 | `--color-box-heading` | headings in a box, and its drawings' lines | ![#ffffff](../palette/swatches/white.svg) `white` | ![#000000](../palette/swatches/black.svg) `black` |
@@ -342,11 +342,11 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 
 | Role | For | Light | Dark |
 | --- | --- | --- | --- |
-| `--color-nav-pill` | the header's pill, and the round buttons beside it | ![#ededed](../palette/swatches/grey-tint.svg) `grey-tint` | ![#ffffff](../palette/swatches/white.svg) `white` |
-| `--color-nav-text` | the entries' text on the pill | ![#000000](../palette/swatches/black.svg) `black` | ![#000000](../palette/swatches/black.svg) `black` |
-| `--color-nav-current` | the current page's entry | ![#000000](../palette/swatches/black.svg) `black` | ![#000000](../palette/swatches/black.svg) `black` |
-| `--color-nav-on-current` | its text | ![#ffffff](../palette/swatches/white.svg) `white` | ![#f0cd1e](../palette/swatches/yellow-light.svg) `yellow-light` |
-| `--color-nav-hover` | the entry under the pointer | ![#f0cd1e](../palette/swatches/yellow-light.svg) `yellow-light` | ![#f0cd1e](../palette/swatches/yellow-light.svg) `yellow-light` |
+| `--color-nav-pill` | the header's pill, and the round buttons beside it | ![#000000](../palette/swatches/black.svg) `black` | ![#ffffff](../palette/swatches/white.svg) `white` |
+| `--color-nav-text` | the entries' text on the pill | ![#ffffff](../palette/swatches/white.svg) `white` | ![#000000](../palette/swatches/black.svg) `black` |
+| `--color-nav-current` | the current page's entry | ![#f0cd1e](../palette/swatches/yellow-light.svg) `yellow-light` | ![#000000](../palette/swatches/black.svg) `black` |
+| `--color-nav-on-current` | its text | ![#000000](../palette/swatches/black.svg) `black` | ![#f0cd1e](../palette/swatches/yellow-light.svg) `yellow-light` |
+| `--color-nav-hover` | the entry under the pointer | ![#a3d4ff](../palette/swatches/blue-light.svg) `blue-light` | ![#f0cd1e](../palette/swatches/yellow-light.svg) `yellow-light` |
 | `--color-nav-on-hover` | its text | ![#000000](../palette/swatches/black.svg) `black` | ![#000000](../palette/swatches/black.svg) `black` |
 
 #### The band and the footer
@@ -389,19 +389,20 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `box-accent` on `box-background` |  | 4.5:1 | 13.5:1 | 10.5:1 |
 | `box-on-pill` on `box-pill` |  | 7.0:1 | 13.5:1 | 21.0:1 |
 | `box-pill` on `box-surface` |  | 4.5:1 | 13.5:1 | 21.0:1 |
-| `nav-text` on `nav-pill` |  | 7.0:1 | 17.9:1 | 21.0:1 |
-| `nav-current` on `nav-pill` |  | 4.5:1 | 17.9:1 | 21.0:1 |
-| `nav-on-current` on `nav-current` |  | 7.0:1 | 21.0:1 | 13.5:1 |
-| `nav-on-hover` on `nav-hover` |  | 7.0:1 | 13.5:1 | 13.5:1 |
+| `nav-text` on `nav-pill` |  | 7.0:1 | 21.0:1 | 21.0:1 |
+| `nav-current` on `nav-pill` |  | 4.5:1 | 13.5:1 | 21.0:1 |
+| `nav-on-current` on `nav-current` |  | 7.0:1 | 13.5:1 | 13.5:1 |
+| `nav-on-hover` on `nav-hover` |  | 7.0:1 | 13.4:1 | 13.5:1 |
 | `band-text` on `band` |  | 7.0:1 | 17.9:1 | 21.0:1 |
 | `band-muted` on `band` |  | 7.0:1 | 9.0:1 | 13.3:1 |
 | `accent` on `band` | the band's top line | 4.5:1 | 9.0:1 | 13.5:1 |
-| `logo-name` on `background` | "hilling" in the header; large, so 3:1 | 4.5:1 | 6.0:1 | 21.0:1 |
+| `logo-name` on `background` | "hilling" in the header; large, so a line's floor | 4.5:1 | 6.0:1 | 21.0:1 |
 | `border` on `background` | lines and frames, which must be seen | 3.0:1 | 6.2:1 | 8.4:1 |
+| `box-border` on `box-surface` | lines in a box, which must be seen | 3.0:1 | 8.4:1 | 6.2:1 |
+| `nav-pill` on `background` | the header's pill and round buttons, which must be seen | 3.0:1 | 21.0:1 | 21.0:1 |
 | `surface` on `background` | exempt: the quiet grey of code blocks, which no text or control depends on (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.2:1 | 1.0:1 |
-| `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 1.3:1 | 1.6:1 |
+| `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 13.4:1 | 1.6:1 |
 | `logo-it` on `logo-tld` | exempt: ".it" in the logo: the logo's own colours, printed on business cards, never change (#6) (Gunnar, 2026-12-13 (#4)) | none | 2.6:1 | 2.6:1 |
-| `nav-pill` on `background` | exempt: the header's grey pill and round buttons: what they hold (text, icons) has its own floor against the pill (Gunnar, 2026-12-13 (#4)) | none | 1.2:1 | 21.0:1 |
 
 ### The theme sea
 
@@ -505,7 +506,7 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `band-text` on `band` |  | 4.5:1 | 17.9:1 | 17.9:1 |
 | `band-muted` on `band` |  | 4.5:1 | 13.3:1 | 13.3:1 |
 | `accent` on `band` | the band's top line | 3.0:1 | 3.4:1 | 13.4:1 |
-| `logo-name` on `background` | "hilling" in the header; large, so 3:1 | 3.0:1 | 6.0:1 | 21.0:1 |
+| `logo-name` on `background` | "hilling" in the header; large, so a line's floor | 3.0:1 | 6.0:1 | 21.0:1 |
 | `surface` on `background` | exempt: the quiet grey of code blocks, which no text or control depends on (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.2:1 | 2.0:1 |
 | `border` on `background` | exempt: the quiet grey of lines and frames; a form field's edge, which must be seen, is text-muted (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.2:1 | 2.0:1 |
 | `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 1.3:1 | 1.3:1 |
@@ -614,7 +615,7 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `band-text` on `band` |  | 4.5:1 | 18.8:1 | 18.8:1 |
 | `band-muted` on `band` |  | 4.5:1 | 8.9:1 | 8.9:1 |
 | `accent` on `band` | the band's top line | 3.0:1 | 3.5:1 | 13.8:1 |
-| `logo-name` on `background` | "hilling" in the header; large, so 3:1 | 3.0:1 | 6.0:1 | 21.0:1 |
+| `logo-name` on `background` | "hilling" in the header; large, so a line's floor | 3.0:1 | 6.0:1 | 21.0:1 |
 | `surface` on `background` | exempt: the quiet grey of code blocks, which no text or control depends on (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.1:1 | 1.8:1 |
 | `border` on `background` | exempt: the quiet grey of lines and frames; a form field's edge, which must be seen, is text-muted (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.1:1 | 1.8:1 |
 | `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 1.4:1 | 1.4:1 |
@@ -723,7 +724,7 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `band-text` on `band` |  | 4.5:1 | 18.0:1 | 12.0:1 |
 | `band-muted` on `band` |  | 4.5:1 | 5.3:1 | 8.9:1 |
 | `accent` on `band` | the band's top line | 3.0:1 | 8.6:1 | 9.0:1 |
-| `logo-name` on `background` | "hilling" in the header; large, so 3:1 | 3.0:1 | 6.0:1 | 21.0:1 |
+| `logo-name` on `background` | "hilling" in the header; large, so a line's floor | 3.0:1 | 6.0:1 | 21.0:1 |
 | `surface` on `background` | exempt: the quiet grey of code blocks, which no text or control depends on (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.2:1 | 1.5:1 |
 | `border` on `background` | exempt: the quiet grey of lines and frames; a form field's edge, which must be seen, is text-muted (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.2:1 | 1.5:1 |
 | `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 1.3:1 | 1.3:1 |
@@ -832,7 +833,7 @@ A site derives what is its own from the roles: hilling.it's `--ill-accent` is `-
 | `band-text` on `band` |  | 4.5:1 | 17.9:1 | 17.9:1 |
 | `band-muted` on `band` |  | 4.5:1 | 13.3:1 | 13.3:1 |
 | `accent` on `band` | the band's top line | 3.0:1 | 3.4:1 | 13.4:1 |
-| `logo-name` on `background` | "hilling" in the header; large, so 3:1 | 3.0:1 | 6.0:1 | 21.0:1 |
+| `logo-name` on `background` | "hilling" in the header; large, so a line's floor | 3.0:1 | 6.0:1 | 21.0:1 |
 | `surface` on `background` | exempt: the quiet grey of code blocks, which no text or control depends on (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.2:1 | 2.0:1 |
 | `border` on `background` | exempt: the quiet grey of lines and frames; a form field's edge, which must be seen, is text-muted (Gunnar, 2026-11-02; as an exemption 2026-12-12 (#4)) | none | 1.2:1 | 2.0:1 |
 | `nav-hover` on `nav-pill` | exempt: the entry under the pointer: the pointer already marks it, and its text has its own floor (Gunnar, 2026-11-22; as an exemption 2026-12-12 (#4)) | none | 1.3:1 | 1.3:1 |
