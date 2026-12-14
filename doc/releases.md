@@ -39,3 +39,4 @@ builds on install; `test_package.py` holds both.
 | v0.5.0 | the theme `taskfest`, for TaskFest (#14) |
 | v0.6.0 | the palette's steps: nine hues and the greys, five steps each, `<hue>-<step>` (#10) |
 | v0.7.0 | the themes `sea`, `wood`, `vfl` (#11), `christmas` (#12) and `high-contrast`, also a mode for `data-contrast="more"`, held to WCAG AAA (#23) |
+| v0.8.0 | the VfL's second violet: `violet-strong` is the light one, `violet-deep` the dark one; the roles `band-stripe` and `band-line`, and `vfl`'s striped band |

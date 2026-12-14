@@ -33,10 +33,12 @@
     "nav-on-current": "white",
     "nav-hover": "violet-light",
     "nav-on-hover": "black",
-    "band": "violet-tint",
-    "band-text": "black",
-    "band-muted": "grey-strong",
-    "band-gap": "violet-strong"
+    "band": "violet-deep",
+    "band-stripe": "violet-strong",
+    "band-text": "grey-tint",
+    "band-muted": "grey-light",
+    "band-line": "violet-light",
+    "band-gap": "violet-tint"
   },
   "dark": {
     "background": "black",
@@ -73,6 +75,7 @@
     "nav-hover": "violet-light",
     "nav-on-hover": "black",
     "band": "violet-deep",
+    "band-stripe": "violet-strong",
     "band-text": "grey-tint",
     "band-muted": "grey-light",
     "band-gap": "violet-tint"

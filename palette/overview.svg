@@ -90,10 +90,10 @@
 <text x="280" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#dbc5ff</text>
 <rect x="410.5" y="748.5" width="119" height="47" rx="4" fill="#bd8dff" stroke="#888888"/>
 <text x="410" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#bd8dff</text>
-<rect x="540.5" y="748.5" width="119" height="47" rx="4" fill="#572b87" stroke="#888888"/>
-<text x="540" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#572b87 · vfl-violet</text>
-<rect x="670.5" y="748.5" width="119" height="47" rx="4" fill="#372053" stroke="#888888"/>
-<text x="670" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#372053</text>
+<rect x="540.5" y="748.5" width="119" height="47" rx="4" fill="#84329d" stroke="#888888"/>
+<text x="540" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#84329d · vfl-violet-light</text>
+<rect x="670.5" y="748.5" width="119" height="47" rx="4" fill="#572b87" stroke="#888888"/>
+<text x="670" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#572b87 · vfl-violet</text>
 <text x="16" y="872" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">magenta</text>
 <rect x="150.5" y="844.5" width="119" height="47" rx="4" fill="#ffe7f4" stroke="#888888"/>
 <text x="150" y="910" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ffe7f4</text>

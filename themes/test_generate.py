@@ -50,8 +50,10 @@ HILLING_IT = {
     "nav-on-hover": ("#000000", "#000000"),
     # The footer and the front page's band, and the grey between them.
     "band": ("#000000", "#000000"),
+    "band-stripe": ("#000000", "#000000"),  # no stripes
     "band-text": ("#f2f2f2", "#f2f2f2"),
     "band-muted": ("#a9a9a9", "#a9a9a9"),
+    "band-line": ("#0067a6", "#a6d8f5"),    # the accent
     "band-gap": ("#f2f2f2", "#f2f2f2"),
 }
 
@@ -151,6 +153,15 @@ class ThemesTest(unittest.TestCase):
     def test_the_logo_fills_its_roles_in_both_schemes(self):
         self.assertEqual(list(self.logo["light"]), list(self.logo["dark"]))
         self.assertEqual(list(self.logo["light"]), list(self.roles["logo"]["roles"]))
+
+    def test_a_theme_without_stripes_leaves_band_stripe_and_band_line_out(self):
+        theme = generate.filled({"light": {"band": "black", "accent": "logo-blue"},
+                                 "dark": {"band": "black", "accent": "light-blue", "band-line": "white"}})
+        self.assertEqual(theme["light"]["band-stripe"], "black")
+        self.assertEqual(theme["light"]["band-line"], "logo-blue")
+        self.assertEqual(theme["dark"]["band-line"], "white")
+        for name in ("hilling", "taskfest", "christmas", "sea", "wood", "high-contrast"):
+            self.assertNotIn("band-stripe", json.loads((generate.HERE / f"{name}.theme.json").read_text())["light"])
 
     def test_a_role_missing_from_a_theme_is_refused(self):
         roles = {"page": {"title": "The page", "roles": {"text": "text", "background": "the page"}}}

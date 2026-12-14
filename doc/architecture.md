@@ -67,8 +67,12 @@ The hue comes from OKLCH; each step is solved for WCAG luminance, so that equal 
 contrast, with as much chroma as the step allows and sRGB can show. **Anchors** are taken exactly,
 and a test holds their values and that they meet their step's contract: the logo's colours,
 because they are printed on business cards (logo blue is a `strong`, logo green and the logo's
-orange are `soft`), and the VfL Osnabrück's violet, a `strong` for a theme of its own. A row with an
-anchor takes the anchor's hue in every step.
+orange are `soft`), and the VfL Osnabrück's two violets for a theme of its own, the light one a
+`strong` and the dark one a `deep` (Gunnar, 2026-12-14; both meet their steps' contracts, so no
+sixth step was needed). A row with an anchor and no hue of its own takes the anchor's hue in every
+step; a row with two must name the anchor whose hue its other steps take (violet: the dark one).
+`violet-strong` is 27° from `magenta-strong` in hue, under the 30° that the differ rules ask of
+roles; nothing pairs the two today.
 
 The hues are Gunnar's (2026-12-14): red, orange, yellow, green, emerald, teal, blue, violet,
 magenta, and the greys, which have no hue. Two of them turn within their row:
@@ -108,6 +112,11 @@ it; a new one is Gunnar's to decide. He approved the first three on 2026-12-12 a
 | `nav-hover` on `nav-pill` | 1.4:1 | the entry under the pointer: the pointer already marks it, and its text has its own floor |
 | `logo-it` on `logo-tld` | 2.6:1 | ".it" in the logo, whose colours never change |
 | `nav-pill` on `background` | 1.1:1, 18.8:1 | the header's pill and round buttons; what they hold has its own floor against the pill |
+
+**Stripes:** a band may be striped (the VfL's colours, 2026-12-14): `band-stripe` is its second
+colour, which every pair on the band holds to as well, and `band-line` its top line, the accent
+in every theme but `vfl`'s light scheme, whose accent would hardly show on its striped band. A
+theme may leave both out: `generate.py` fills in the band's own colour and the accent.
 
 **A strict theme** is held to stricter floors: `strict` in `pairs.json` names it, with WCAG AAA's
 7:1 for text (1.4.6) and 4.5:1 for lines and shapes, our own choice, as AAA asks nothing more of

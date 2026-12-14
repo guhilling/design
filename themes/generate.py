@@ -33,6 +33,9 @@ START = "<!-- themes:start -->"
 END = "<!-- themes:end -->"
 
 SCHEMES = ("light", "dark")
+# Roles a theme may leave out, and the role whose colour they take then: a band without stripes,
+# and its top line in the accent (every theme but vfl's light scheme).
+DEFAULTS = {"band-stripe": "band", "band-line": "accent"}
 DEFAULT = "hilling"
 CONTRAST = "high-contrast"
 LOGO = "logo"
@@ -46,7 +49,8 @@ def load(contrast_must_pass=True):
     logo = json.loads((HERE / "logo.json").read_text())
     names = sorted(path.name.removesuffix(SUFFIX) for path in HERE.glob(f"*{SUFFIX}"))
     names.sort(key=lambda name: name != DEFAULT)
-    themes = {name: json.loads((HERE / f"{name}{SUFFIX}").read_text()) for name in names}
+    themes = {name: filled(json.loads((HERE / f"{name}{SUFFIX}").read_text()), role_names(roles))
+              for name in names}
     check(palette, roles, logo, themes)
     pairs = contrast.load()
     problems = contrast.check_pairs(pairs, roles) + check_strict(pairs, themes)
@@ -55,6 +59,18 @@ def load(contrast_must_pass=True):
     if problems:
         raise ValueError("\n".join(problems))
     return palette, roles, logo, themes
+
+
+def filled(theme, order=None):
+    """A theme with the DEFAULTS it leaves out, in `order` (roles.json's) where given."""
+    def fill(given):
+        given = {**{role: given[source] for role, source in DEFAULTS.items()
+                    if role not in given and source in given}, **given}
+        if order is None:
+            return given
+        return {role: given[role] for role in order if role in given} | given
+    return {scheme: fill(given) if isinstance(given, dict) else given
+            for scheme, given in theme.items()}
 
 
 def check_strict(pairs, themes):

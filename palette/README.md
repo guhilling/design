@@ -34,14 +34,14 @@ hue to its contract and every anchor to its value.
 | **emerald** | ![#cbf8dc](swatches/emerald-tint.svg) `#cbf8dc` | ![#7ae3a8](swatches/emerald-light.svg) `#7ae3a8` | ![#00bb74](swatches/emerald-soft.svg) `#00bb74` | ![#007043](swatches/emerald-strong.svg) `#007043` | ![#00492a](swatches/emerald-deep.svg) `#00492a` |
 | **teal** | ![#bef9f2](swatches/teal-tint.svg) `#bef9f2` | ![#46e5d7](swatches/teal-light.svg) `#46e5d7` | ![#00b7ac](swatches/teal-soft.svg) `#00b7ac` | ![#006d66](swatches/teal-strong.svg) `#006d66` | ![#004843](swatches/teal-deep.svg) `#004843` |
 | **blue** | ![#dff0ff](swatches/blue-tint.svg) `#dff0ff` | ![#a3d4ff](swatches/blue-light.svg) `#a3d4ff` | ![#3aaaff](swatches/blue-soft.svg) `#3aaaff` | ![#0067a6](swatches/blue-strong.svg) `#0067a6` logo-blue | ![#06426b](swatches/blue-deep.svg) `#06426b` |
-| **violet** | ![#f2eaff](swatches/violet-tint.svg) `#f2eaff` | ![#dbc5ff](swatches/violet-light.svg) `#dbc5ff` | ![#bd8dff](swatches/violet-soft.svg) `#bd8dff` | ![#572b87](swatches/violet-strong.svg) `#572b87` vfl-violet | ![#372053](swatches/violet-deep.svg) `#372053` |
+| **violet** | ![#f2eaff](swatches/violet-tint.svg) `#f2eaff` | ![#dbc5ff](swatches/violet-light.svg) `#dbc5ff` | ![#bd8dff](swatches/violet-soft.svg) `#bd8dff` | ![#84329d](swatches/violet-strong.svg) `#84329d` vfl-violet-light | ![#572b87](swatches/violet-deep.svg) `#572b87` vfl-violet |
 | **magenta** | ![#ffe7f4](swatches/magenta-tint.svg) `#ffe7f4` | ![#ffbae1](swatches/magenta-light.svg) `#ffbae1` | ![#f37ac4](swatches/magenta-soft.svg) `#f37ac4` | ![#a3377d](swatches/magenta-strong.svg) `#a3377d` | ![#632c4e](swatches/magenta-deep.svg) `#632c4e` |
 | **grey** | ![#ededed](swatches/grey-tint.svg) `#ededed` | ![#cecece](swatches/grey-light.svg) `#cecece` | ![#a4a4a4](swatches/grey-soft.svg) `#a4a4a4` | ![#616161](swatches/grey-strong.svg) `#616161` | ![#3f3f3f](swatches/grey-deep.svg) `#3f3f3f` |
 
 | Step | Luminance | For | Contract | Lowest |
 | --- | --- | --- | --- | --- |
 | `tint` | 0.85 | Tinted surfaces on light pages, such as a chip behind strong text. | – | – |
-| `light` | 0.62 | The accent, links and buttons on dark pages; the accent inside a box in strong or deep. | ≥ 12:1 on black; ≥ 3:1 on its strong; ≥ 4.5:1 on its deep | 13.34:1 (grey); 3.84:1 (blue); 6.66:1 (orange) |
+| `light` | 0.62 | The accent, links and buttons on dark pages; the accent inside a box in strong or deep. | ≥ 12:1 on black; ≥ 3:1 on its strong; ≥ 4.5:1 on its deep | 13.34:1 (grey); 3.84:1 (blue); 6.40:1 (violet) |
 | `soft` | 0.37 | Decoration; fills with black text. | ≥ 7:1 on black | 7.97:1 (green) |
 | `strong` | 0.12 | The accent, links and buttons on light pages, with white text on it. | ≥ 6:1 on white; ≥ 4.5:1 on its tint | 6.02:1 (blue); 5.17:1 (blue) |
 | `deep` | 0.05 | Tinted surfaces and boxes on dark pages. | – | – |
@@ -51,7 +51,7 @@ hue to its contract and every anchor to its value.
 - **yellow**: Gunnar, 2026-12-14: one yellow, turning toward gold as it darkens, so that its dark steps read ochre rather than olive.
 - **green**: The logo's green, exact; the hue is the anchor's.
 - **blue**: The logo's blue, exact; the hue is the anchor's. Gunnar, 2026-12-14: the only blue.
-- **violet**: Gunnar, 2026-12-14: the VfL Osnabrück's violet, exact, for a theme of its own. It is darker than a strong step (0.055), so deep is darker too.
+- **violet**: Gunnar, 2026-12-14: the VfL Osnabrück's two violets, exact, for a theme of its own: the light one as strong, the dark one as deep. The other steps keep the dark one's hue.
 - **grey**: Plain greys, without a tint (Gunnar, 2026-12-10 and 2026-12-14).
 <!-- steps:end -->
 

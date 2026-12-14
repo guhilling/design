@@ -76,6 +76,17 @@ class DefinitionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "test: no hue for tint, light, soft, deep"):
             steps.palette(self.define(hue={"strong": 30}))
 
+    def test_a_row_with_two_anchors_must_name_the_one_whose_hue_it_takes(self):
+        with self.assertRaisesRegex(ValueError, "test: two anchors, so its hue must name one"):
+            steps.palette(self.define(anchors={"strong": "vfl-violet-light", "deep": "vfl-violet"}))
+        colours = steps.palette(self.define(hue="vfl-violet",
+                                            anchors={"strong": "vfl-violet-light", "deep": "vfl-violet"}))
+        self.assertAlmostEqual(steps.oklch(colours["test-light"])[2], steps.oklch("#572b87")[2], delta=1)
+
+    def test_a_hue_naming_an_unknown_anchor_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "test: no anchor mauve"):
+            steps.palette(self.define(hue="mauve"))
+
     def test_an_anchor_for_every_step_is_named_per_step(self):
         self.assertEqual(steps.anchored({"name": "test", "anchors": "logo-blue"}, ["tint", "strong"]),
                          {"tint": "logo-blue", "strong": "logo-blue"})
@@ -107,7 +118,8 @@ class PaletteTest(unittest.TestCase):
         self.assertEqual(self.colours["orange-soft"], "#f28b4b")
         self.assertEqual(self.colours["green-soft"], "#7eae2a")
         self.assertEqual(self.colours["blue-strong"], "#0067a6")
-        self.assertEqual(self.colours["violet-strong"], "#572b87")
+        self.assertEqual(self.colours["violet-strong"], "#84329d")
+        self.assertEqual(self.colours["violet-deep"], "#572b87")
 
     def test_the_logos_anchors_are_the_logos_colours(self):
         # The logo's colours are printed on business cards: an anchor that drifted from them
