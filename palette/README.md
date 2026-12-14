@@ -4,23 +4,74 @@ The colours Gunnar's sites and apps share: [hilling.it](https://github.com/guhil
 and [TaskFest](https://github.com/guhilling/ai-assisted-todolist), on the web and in the apps.
 They come from the hilling.it logo.
 
-The rules (Gunnar, 2026-11-02, 2026-11-07 and 2026-12-10):
+The rules (Gunnar, 2026-11-02, 2026-11-07, 2026-12-10 and 2026-12-14):
 - Use these colours. A new one is added here, and only after asking Gunnar.
 - Every logo but the sites' own keeps its own colours.
-- The greys are plain greys, without a tint. Black replaced near-black, and charcoal dark-grey, on
-  2026-12-10 (Gunnar); both left the palette once hilling.it and TaskFest had moved.
-- Green is the logo's. On hilling.it it stays in the logo. TaskFest uses it as its own colour, in
-  `logo-green-dark` wherever it has to be read on a light background.
+- The greys are plain greys, without a tint.
+- The logo's colours are exact, in every step that holds one: they are printed on business cards.
 
-`palette.json` is where a colour is set. `python3 palette/generate.py` writes `palette.css` (custom
-properties named `--palette-<name>`), the overview and the tables below from it, with a swatch in
-`swatches/` for each colour, and CI fails when any of them is stale. The groups come from each
-colour's hue, so a new colour finds its own; each group goes from light to dark.
+![The steps, a row for each hue, and today's names](overview.svg)
+
+## The steps
+
+Every hue comes in five steps, and a step means the same in every hue: the same WCAG luminance,
+and with it the same contrast ([doc/architecture.md](../doc/architecture.md), #10). A colour is
+named `<hue>-<step>`, such as `blue-strong`.
+
+`hues.json` defines them: each step's luminance, the most chroma it may take and its contract;
+each hue's angle in OKLCH (or one per step), what differs from a step's defaults, and its anchors,
+colours taken exactly instead of solved. `steps.py` solves each step for its luminance, with as
+much chroma as the step allows and sRGB can show, and `test_steps.py` holds every step of every
+hue to its contract and every anchor to its value.
+
+<!-- steps:start -->
+| | `tint` | `light` | `soft` | `strong` | `deep` |
+| --- | --- | --- | --- | --- | --- |
+| **red** | ![#ffe8e8](swatches/red-tint.svg) `#ffe8e8` | ![#ffbebf](swatches/red-light.svg) `#ffbebf` | ![#ff7b84](swatches/red-soft.svg) `#ff7b84` | ![#c11911](swatches/red-strong.svg) `#c11911` | ![#7e150e](swatches/red-deep.svg) `#7e150e` |
+| **orange** | ![#ffe9de](swatches/orange-tint.svg) `#ffe9de` | ![#ffc19f](swatches/orange-light.svg) `#ffc19f` | ![#f28b4b](swatches/orange-soft.svg) `#f28b4b` logo-dot | ![#9e4900](swatches/orange-strong.svg) `#9e4900` | ![#66310b](swatches/orange-deep.svg) `#66310b` |
+| **yellow** | ![#f9efb1](swatches/yellow-tint.svg) `#f9efb1` | ![#f0cd1e](swatches/yellow-light.svg) `#f0cd1e` | ![#c89f00](swatches/yellow-soft.svg) `#c89f00` | ![#815a00](swatches/yellow-strong.svg) `#815a00` | ![#593900](swatches/yellow-deep.svg) `#593900` |
+| **green** | ![#e0f4ca](swatches/green-tint.svg) `#e0f4ca` | ![#b3dc7d](swatches/green-light.svg) `#b3dc7d` | ![#7eae2a](swatches/green-soft.svg) `#7eae2a` logo-green | ![#4a6b00](swatches/green-strong.svg) `#4a6b00` | ![#304606](swatches/green-deep.svg) `#304606` |
+| **emerald** | ![#cbf8dc](swatches/emerald-tint.svg) `#cbf8dc` | ![#7ae3a8](swatches/emerald-light.svg) `#7ae3a8` | ![#00bb74](swatches/emerald-soft.svg) `#00bb74` | ![#007043](swatches/emerald-strong.svg) `#007043` | ![#00492a](swatches/emerald-deep.svg) `#00492a` |
+| **teal** | ![#bef9f2](swatches/teal-tint.svg) `#bef9f2` | ![#46e5d7](swatches/teal-light.svg) `#46e5d7` | ![#00b7ac](swatches/teal-soft.svg) `#00b7ac` | ![#006d66](swatches/teal-strong.svg) `#006d66` | ![#004843](swatches/teal-deep.svg) `#004843` |
+| **blue** | ![#dff0ff](swatches/blue-tint.svg) `#dff0ff` | ![#a3d4ff](swatches/blue-light.svg) `#a3d4ff` | ![#3aaaff](swatches/blue-soft.svg) `#3aaaff` | ![#0067a6](swatches/blue-strong.svg) `#0067a6` logo-blue | ![#06426b](swatches/blue-deep.svg) `#06426b` |
+| **violet** | ![#f2eaff](swatches/violet-tint.svg) `#f2eaff` | ![#dbc5ff](swatches/violet-light.svg) `#dbc5ff` | ![#bd8dff](swatches/violet-soft.svg) `#bd8dff` | ![#572b87](swatches/violet-strong.svg) `#572b87` vfl-violet | ![#372053](swatches/violet-deep.svg) `#372053` |
+| **magenta** | ![#ffe7f4](swatches/magenta-tint.svg) `#ffe7f4` | ![#ffbae1](swatches/magenta-light.svg) `#ffbae1` | ![#f37ac4](swatches/magenta-soft.svg) `#f37ac4` | ![#a3377d](swatches/magenta-strong.svg) `#a3377d` | ![#632c4e](swatches/magenta-deep.svg) `#632c4e` |
+| **grey** | ![#ededed](swatches/grey-tint.svg) `#ededed` | ![#cecece](swatches/grey-light.svg) `#cecece` | ![#a4a4a4](swatches/grey-soft.svg) `#a4a4a4` | ![#616161](swatches/grey-strong.svg) `#616161` | ![#3f3f3f](swatches/grey-deep.svg) `#3f3f3f` |
+
+| Step | Luminance | For | Contract | Lowest |
+| --- | --- | --- | --- | --- |
+| `tint` | 0.85 | Tinted surfaces on light pages, such as a chip behind strong text. | – | – |
+| `light` | 0.62 | The accent, links and buttons on dark pages; the accent inside a box in strong or deep. | ≥ 12:1 on black; ≥ 3:1 on its strong; ≥ 4.5:1 on its deep | 13.34:1 (grey); 3.84:1 (blue); 6.66:1 (orange) |
+| `soft` | 0.37 | Decoration; fills with black text. | ≥ 7:1 on black | 7.97:1 (green) |
+| `strong` | 0.12 | The accent, links and buttons on light pages, with white text on it. | ≥ 6:1 on white; ≥ 4.5:1 on its tint | 6.02:1 (blue); 5.17:1 (blue) |
+| `deep` | 0.05 | Tinted surfaces and boxes on dark pages. | – | – |
+
+- **red**: Gunnar, 2026-12-14: the light steps 33° from the logo's orange; strong and deep at sRGB red's own hue, with more chroma, so they read as a pure red.
+- **orange**: The logo's orange, exact; the hue is the anchor's.
+- **yellow**: Gunnar, 2026-12-14: one yellow, turning toward gold as it darkens, so that its dark steps read ochre rather than olive.
+- **green**: The logo's green, exact; the hue is the anchor's.
+- **blue**: The logo's blue, exact; the hue is the anchor's. Gunnar, 2026-12-14: the only blue.
+- **violet**: Gunnar, 2026-12-14: the VfL Osnabrück's violet, exact, for a theme of its own. It is darker than a strong step (0.055), so deep is darker too.
+- **grey**: Plain greys, without a tint (Gunnar, 2026-12-10 and 2026-12-14).
+<!-- steps:end -->
+
+## Today's names
+
+The colours the sites use today, by name, with their exact values. They stay until hilling.it and
+TaskFest have moved to the steps; some are a step already (`logo-blue` is `blue-strong`).
+Black replaced near-black, and charcoal dark-grey, on 2026-12-10 (Gunnar); both left once
+hilling.it and TaskFest had moved. Green is the logo's: on hilling.it it stays in the logo;
+TaskFest uses it as its own colour, in `logo-green-dark` wherever it has to be read on a light
+background.
+
+`aliases.json` holds them, `hues.json` the steps, and `python3 palette/generate.py` writes
+`palette.json` (both together, for the sites and the themes), `palette.css` (custom properties
+named `--palette-<name>`), the overview and the tables here, with a swatch in `swatches/` for each
+colour; CI fails when any of them is stale. The groups below come from each colour's hue, so a new
+colour finds its own; each group goes from light to dark.
 Which colour a site uses for what, and the colours only one site needs, are each site's own
 documentation: [hilling.it's](https://github.com/guhilling/hilling-it-website/blob/main/doc/colours.md)
 and [TaskFest's](https://github.com/guhilling/ai-assisted-todolist/blob/main/doc/decisions/frontend.md#colours-and-faces-from-hillingits-new-site).
-
-![The colours, a row for each group of similar ones](overview.svg)
 
 <!-- palette:start -->
 ### White and greys

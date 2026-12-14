@@ -1,8 +1,9 @@
 # Architecture: palette, roles, themes
 
-> **Status (2026-12-13):** the palette, the roles, the theme `hilling` and the contrast check
-> exist (v0.3.0, see [themes/README.md](../themes/README.md)); a theme still names palette colours directly, as the
-> palette has no steps yet. The rest of this page is the plan, tracked by the epic
+> **Status (2026-12-14):** the palette with its steps (v0.6.0, #10, see
+> [palette/README.md](../palette/README.md)), the roles, the themes `hilling` and `taskfest` and the
+> contrast check exist (see [themes/README.md](../themes/README.md)); a theme still names palette
+> colours directly, until the first theme built on steps (#11). The rest of this page is the plan, tracked by the epic
 > [#1](https://github.com/guhilling/design/issues/1); each part says which issue builds it. Update
 > the page in the same pull request that builds a part.
 
@@ -13,8 +14,8 @@ today, and no theme can reach a site with text that is too faint to read.
 
 | Layer | File | Says | Who reads it |
 | --- | --- | --- | --- |
-| Palette | `palette/palette.json` | every colour, as **steps of a hue** | the generator |
-| Roles | `themes/roles.json` | the roles, by group; with #10 also which **step** each takes, per scheme: `accent` → `strong` (light), `light` (dark) | the generator |
+| Palette | `palette/hues.json` → `palette/palette.json` | every colour, as **steps of a hue** (and today's names, until the sites have moved) | the generator |
+| Roles | `themes/roles.json` | the roles, by group; with #11 also which **step** each takes, per scheme: `accent` → `strong` (light), `light` (dark) | the generator |
 | Themes | `themes/<name>.theme.json` | which **hue** fills each group of roles: `accent` → blue | the generator |
 
 The generator writes `themes.css`: one block per theme and scheme, setting the roles as custom
@@ -28,9 +29,9 @@ missing, empty or unknown `data-theme` still gets every role; without `data-sche
 the system's.
 
 **What exists (#3)** is the last two layers in one: `themes/roles.json` names the roles by group,
-and a theme, `themes/hilling.theme.json`, gives each role a palette colour for each scheme. The step in
-between comes with the new palette (#10), whose hues all have the same steps; then a theme names
-hues and `roles.json` the steps. The role names come from hilling.it's custom properties. A box,
+and a theme, `themes/hilling.theme.json`, gives each role a palette colour for each scheme. The palette
+has had its steps since #10; with the first theme built on them (#11) a theme names hues and
+`roles.json` the steps. The role names come from hilling.it's custom properties. A box,
 which shows the other scheme (hilling.it's cards), has roles of its own, `box-*`, which the site
 maps onto the page's roles inside the box, so that its drawings follow too. The navigation's and
 the footer's colours are roles (`nav-*`, `band-*`) for the same reason: a theme reaches them.
@@ -44,24 +45,35 @@ keeps switching the scheme within whatever theme is active.
 
 A role names a step, never a colour, so every step means the same in every hue: the same
 luminance, and with it the same contrast. A theme that uses only steps meets the floors by
-construction, whichever hue it picks. The target for the new palette (#10):
+construction, whichever hue it picks. The palette (#10, `palette/hues.json`) has five steps; the
+contract is what `palette/test_steps.py` holds for every hue:
 
 | Step | Luminance (WCAG) | Contract | For |
 | --- | --- | --- | --- |
-| 1 tint | ~0.85 | | tinted surfaces on light pages |
-| 2 light | ~0.62 | ≥ 12:1 on black, ≥ 3:1 on step 4 | accent on dark pages; the accent inside a box in step 4 |
-| 3 soft | ~0.36 | ≥ 8:1 on black | decoration; fills with black text |
-| 4 strong | ~0.13 | ≥ 6:1 on white, white text on it | accent and links on light pages, buttons |
-| 5 deep | ~0.05 | | tinted surfaces on dark pages |
-| 6 night | ~0.015 | | the dark page's tint |
+| `tint` | 0.85 | | tinted surfaces on light pages |
+| `light` | 0.62 | ≥ 12:1 on black, ≥ 3:1 on its `strong`, ≥ 4.5:1 on its `deep` | the accent on dark pages; the accent inside a box |
+| `soft` | 0.37 | ≥ 7:1 on black | decoration; fills with black text |
+| `strong` | 0.12 | ≥ 6:1 on white, ≥ 4.5:1 on its `tint` | the accent and links on light pages, buttons with white text |
+| `deep` | 0.05 | | tinted surfaces and boxes on dark pages |
+
+Dark pages are black, so there is no step darker than `deep` (Gunnar, 2026-12-14). `soft`'s floor
+is WCAG's AAA level for text, 7:1, because the logo's green, 7.97:1, cannot reach 8:1 (Gunnar,
+2026-12-14).
 
 The hue comes from OKLCH; each step is solved for WCAG luminance, so that equal steps mean equal
-contrast. **The logo's colours are anchors**: they are taken exactly (they are printed on business
-cards), and a test holds that they still meet their step's contract. Logo blue is a `strong`, logo
-green and the logo's orange are `soft`.
+contrast, with as much chroma as the step allows and sRGB can show. **Anchors** are taken exactly,
+and a test holds their values and that they meet their step's contract: the logo's colours,
+because they are printed on business cards (logo blue is a `strong`, logo green and the logo's
+orange are `soft`), and the VfL Osnabrück's violet, a `strong` for a theme of its own. A row with an
+anchor takes the anchor's hue in every step.
 
-Yellow follows from the contract: no bright yellow reaches 4.5:1 on white, so its `strong` comes
-out as a dark ochre. Bright yellow lives in steps 1 to 3, on dark pages or with black text.
+The hues are Gunnar's (2026-12-14): red, orange, yellow, green, emerald, teal, blue, violet,
+magenta, and the greys, which have no hue. Two of them turn within their row:
+
+- **Yellow** goes from 100° to 74° as it darkens. No bright yellow reaches 4.5:1 on white, and a
+  dark yellow of one hue reads as olive; turned toward gold it reads ochre.
+- **Red** is 17.6° in `tint`, `light` and `soft`, 33° from the logo's orange, and sRGB red's own
+  29° in `strong` and `deep`, with more chroma, so that it reads as a pure red.
 
 ## The contrast check
 
@@ -76,7 +88,11 @@ what the site's colour page and the accessibility rules it follows measure.
 One more kind of rule besides contrast: roles that must **differ**, `error` from `accent` and
 from `link`, so that a red theme cannot show its errors in the brand's red. Two roles differ when
 their hues are at least 30° apart, or when one is a grey and the other is not: the error red
-`#b42318` and the logo's orange, darkened (`#be510e`), are 19° apart and read alike.
+`#b42318` and the logo's orange, darkened (`#be510e`), are 16° apart and read alike. The hue is
+OKLCH's, as in the palette. The palette's
+`red-strong` and `orange-strong` are 21° apart, so a theme whose accent is orange takes its errors
+on light pages from another hue (magenta, say); on dark pages, where errors are `light`, red and
+orange are 32° apart.
 
 **Exemptions** are pairs that stay below a floor on purpose, each with its reason and who decided
 it; a new one is Gunnar's to decide. He approved the first three on 2026-12-12 and the last two on

@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
-      - name: palette.css, the swatches and the table are what palette.json says
+      - name: Every step meets its contract; palette.json, palette.css, the swatches and the tables are what hues.json and aliases.json say
         run: python3 -m unittest discover -s palette -p 'test_*.py' -v
 
   themes:

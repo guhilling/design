@@ -41,7 +41,7 @@ explanation are welcome.
 - **Claude merges its own pull requests** (squash, then the branch is deleted) once CI is green
   and, where required, `/code-review high`'s findings are dealt with, unless Gunnar says
   otherwise for that pull request.
-- **Generated files are committed** (`palette.css`, the swatches, the overview, `themes.css`,
+- **Generated files are committed** (`palette.json`, `palette.css`, the swatches, the overview, `themes.css`,
   `themes.json`, the themes' tables), and CI fails when one is stale. The sites install this repository as a git
   dependency, and npm would otherwise run a build on their machines and in their CI.
 - **A release is a lightweight tag `vX.Y.Z` on `main`** (the `release-tags` ruleset keeps tags

@@ -2,6 +2,7 @@
 roles that must differ do, and pairs.json itself makes sense. A deliberately bad theme shows that
 the check fails."""
 import copy
+import json
 import unittest
 
 import contrast
@@ -55,15 +56,22 @@ class ContrastTest(unittest.TestCase):
                       "look like a link", problems)
 
     def test_an_error_close_to_the_accents_hue_fails_across_a_group_boundary(self):
-        # The dark orange is "Orange" and the red "Red" in the palette's overview, 19° apart.
+        # The dark orange is "Orange" and the red "Red" in the palette's overview, 16° apart.
         problems = self.bad("light", accent="logo-dot-dark", on_accent="white")
-        self.assertIn("bad, light: error and accent are 19° apart in hue, under 30°: an error must "
+        self.assertIn("bad, light: error and accent are 16° apart in hue, under 30°: an error must "
                       "not look like the brand's accent", problems)
 
     def test_hue_distance(self):
         self.assertEqual(contrast.hue_distance("#ffffff", "#656565"), 0)
         self.assertEqual(contrast.hue_distance("#ffffff", "#b42318"), 180)
-        self.assertEqual(round(contrast.hue_distance("#b42318", "#0067a6")), 161)
+        self.assertEqual(round(contrast.hue_distance("#b42318", "#0067a6")), 144)
+
+    def test_hue_is_oklchs_as_the_palettes_steps_are_solved(self):
+        # The palette's hues are OKLCH angles (palette/hues.json), and doc/architecture.md says
+        # where the red and the orange steps differ enough: the check measures the same way.
+        palette = json.loads((contrast.HERE.parent / "palette" / "palette.json").read_text())
+        self.assertGreaterEqual(contrast.hue_distance(palette["red-light"], palette["orange-light"]), 30)
+        self.assertLess(contrast.hue_distance(palette["red-strong"], palette["orange-strong"]), 30)
 
     def test_an_exempt_pair_does_not_fail(self):
         self.assertEqual(self.bad("light", surface="white", border="white"), [])
