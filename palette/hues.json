@@ -74,9 +74,9 @@
     },
     {
       "name": "violet",
-      "anchors": {"strong": "vfl-violet"},
-      "luminance": {"deep": 0.025},
-      "why": "Gunnar, 2026-12-14: the VfL Osnabrück's violet, exact, for a theme of its own. It is darker than a strong step (0.055), so deep is darker too."
+      "hue": {"tint": 302.03, "light": 302.03, "soft": 302.03},
+      "anchors": {"strong": "vfl-violet-light", "deep": "vfl-violet"},
+      "why": "Gunnar, 2026-12-14: the VfL Osnabrück's two violets, exact, for a theme of its own: the light one as strong, the dark one as deep. The other steps keep the dark one's hue."
     },
     {
       "name": "magenta",
@@ -93,6 +93,7 @@
     "logo-dot": "#f28b4b",
     "logo-green": "#7eae2a",
     "logo-blue": "#0067a6",
-    "vfl-violet": "#572b87"
+    "vfl-violet": "#572b87",
+    "vfl-violet-light": "#84329d"
   }
 }

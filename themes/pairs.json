@@ -37,7 +37,10 @@
     {"front": "nav-on-hover", "back": "nav-hover", "floor": "text"},
     {"front": "band-text", "back": "band", "floor": "text"},
     {"front": "band-muted", "back": "band", "floor": "text"},
-    {"front": "accent", "back": "band", "floor": "line", "for": "the band's top line"},
+    {"front": "band-text", "back": "band-stripe", "floor": "text"},
+    {"front": "band-muted", "back": "band-stripe", "floor": "text"},
+    {"front": "band-line", "back": "band", "floor": "line", "for": "the band's top line"},
+    {"front": "band-line", "back": "band-stripe", "floor": "line"},
     {"front": "logo-name", "back": "background", "floor": "line", "for": "\"hilling\" in the header; large, so a line's floor"}
   ],
   "exempt": [

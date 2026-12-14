@@ -50,8 +50,10 @@ HILLING_IT = {
     "nav-on-hover": ("#000000", "#000000"),
     # The footer and the front page's band, and the grey between them.
     "band": ("#000000", "#000000"),
+    "band-stripe": ("#000000", "#000000"),  # no stripes
     "band-text": ("#f2f2f2", "#f2f2f2"),
     "band-muted": ("#a9a9a9", "#a9a9a9"),
+    "band-line": ("#0067a6", "#a6d8f5"),    # the accent
     "band-gap": ("#f2f2f2", "#f2f2f2"),
 }
 

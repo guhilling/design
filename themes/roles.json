@@ -66,8 +66,10 @@
     "title": "The band and the footer",
     "roles": {
       "band": "the footer, and the front page's band",
+      "band-stripe": "the band's second colour, in stripes; the band's own where a theme has none",
       "band-text": "text on the band",
       "band-muted": "secondary text on the band",
+      "band-line": "the band's top line",
       "band-gap": "the room between the band and the footer"
     }
   }

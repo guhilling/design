@@ -34,8 +34,10 @@
     "nav-hover": "yellow-light",
     "nav-on-hover": "black",
     "band": "black",
+    "band-stripe": "black",
     "band-text": "grey-tint",
     "band-muted": "grey-light",
+    "band-line": "green-strong",
     "band-gap": "red-strong"
   },
   "dark": {
@@ -73,8 +75,10 @@
     "nav-hover": "yellow-light",
     "nav-on-hover": "black",
     "band": "black",
+    "band-stripe": "black",
     "band-text": "grey-tint",
     "band-muted": "grey-light",
+    "band-line": "yellow-light",
     "band-gap": "red-strong"
   }
 }

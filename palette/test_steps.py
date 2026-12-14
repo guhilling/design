@@ -107,7 +107,8 @@ class PaletteTest(unittest.TestCase):
         self.assertEqual(self.colours["orange-soft"], "#f28b4b")
         self.assertEqual(self.colours["green-soft"], "#7eae2a")
         self.assertEqual(self.colours["blue-strong"], "#0067a6")
-        self.assertEqual(self.colours["violet-strong"], "#572b87")
+        self.assertEqual(self.colours["violet-strong"], "#84329d")
+        self.assertEqual(self.colours["violet-deep"], "#572b87")
 
     def test_the_logos_anchors_are_the_logos_colours(self):
         # The logo's colours are printed on business cards: an anchor that drifted from them
