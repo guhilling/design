@@ -1,0 +1,98 @@
+{
+  "steps": [
+    {
+      "name": "tint",
+      "luminance": 0.85,
+      "chroma": 0.06,
+      "for": "Tinted surfaces on light pages, such as a chip behind strong text.",
+      "contract": []
+    },
+    {
+      "name": "light",
+      "luminance": 0.62,
+      "chroma": 0.13,
+      "for": "The accent, links and buttons on dark pages; the accent inside a box in strong or deep.",
+      "contract": [{"on": "black", "ratio": 12}, {"on": "strong", "ratio": 3}, {"on": "deep", "ratio": 4.5}]
+    },
+    {
+      "name": "soft",
+      "luminance": 0.37,
+      "chroma": 0.17,
+      "for": "Decoration; fills with black text.",
+      "contract": [{"on": "black", "ratio": 7}]
+    },
+    {
+      "name": "strong",
+      "luminance": 0.12,
+      "chroma": 0.16,
+      "for": "The accent, links and buttons on light pages, with white text on it.",
+      "contract": [{"on": "white", "ratio": 6}, {"on": "tint", "ratio": 4.5}]
+    },
+    {
+      "name": "deep",
+      "luminance": 0.05,
+      "chroma": 0.09,
+      "for": "Tinted surfaces and boxes on dark pages.",
+      "contract": []
+    }
+  ],
+  "hues": [
+    {
+      "name": "red",
+      "hue": {"tint": 17.6, "light": 17.6, "soft": 17.6, "strong": 29.2, "deep": 29.2},
+      "chroma": {"strong": 0.2, "deep": 0.14},
+      "why": "Gunnar, 2026-12-14: the light steps 33° from the logo's orange; strong and deep at sRGB red's own hue, with more chroma, so they read as a pure red."
+    },
+    {
+      "name": "orange",
+      "anchors": {"soft": "logo-dot"},
+      "why": "The logo's orange, exact; the hue is the anchor's."
+    },
+    {
+      "name": "yellow",
+      "hue": {"tint": 100, "light": 96, "soft": 90, "strong": 80, "deep": 74},
+      "chroma": {"tint": 0.08, "light": 0.17, "soft": 0.18},
+      "why": "Gunnar, 2026-12-14: one yellow, turning toward gold as it darkens, so that its dark steps read ochre rather than olive."
+    },
+    {
+      "name": "green",
+      "anchors": {"soft": "logo-green"},
+      "why": "The logo's green, exact; the hue is the anchor's."
+    },
+    {
+      "name": "emerald",
+      "hue": 157.5
+    },
+    {
+      "name": "teal",
+      "hue": 186.9
+    },
+    {
+      "name": "blue",
+      "anchors": {"strong": "logo-blue"},
+      "why": "The logo's blue, exact; the hue is the anchor's. Gunnar, 2026-12-14: the only blue."
+    },
+    {
+      "name": "violet",
+      "anchors": {"strong": "vfl-violet"},
+      "luminance": {"deep": 0.025},
+      "why": "Gunnar, 2026-12-14: the VfL Osnabrück's violet, exact, for a theme of its own. It is darker than a strong step (0.055), so deep is darker too."
+    },
+    {
+      "name": "magenta",
+      "hue": 344.6
+    },
+    {
+      "name": "grey",
+      "hue": 0,
+      "chroma": 0,
+      "why": "Plain greys, without a tint (Gunnar, 2026-12-10 and 2026-12-14)."
+    }
+  ],
+  "anchors": {
+    "logo-dot": "#f28b4b",
+    "logo-green": "#7eae2a",
+    "logo-blue": "#0067a6",
+    "vfl-violet": "#572b87"
+  }
+}

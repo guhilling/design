@@ -1,53 +1,170 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="490" viewBox="0 0 940 490">
-<rect width="940" height="490" fill="#ffffff"/>
-<text x="16" y="38" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">White and greys</text>
-<rect x="150.5" y="10.5" width="119" height="47" rx="4" fill="#ffffff" stroke="#888888"/>
-<text x="150" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">white</text>
-<text x="150" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ffffff</text>
-<rect x="280.5" y="10.5" width="119" height="47" rx="4" fill="#f2f2f2" stroke="#888888"/>
-<text x="280" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">light-grey</text>
-<text x="280" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f2f2f2</text>
-<rect x="410.5" y="10.5" width="119" height="47" rx="4" fill="#a9a9a9" stroke="#888888"/>
-<text x="410" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">mid-grey</text>
-<text x="410" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#a9a9a9</text>
-<rect x="540.5" y="10.5" width="119" height="47" rx="4" fill="#656565" stroke="#888888"/>
-<text x="540" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">grey</text>
-<text x="540" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#656565</text>
-<rect x="670.5" y="10.5" width="119" height="47" rx="4" fill="#383838" stroke="#888888"/>
-<text x="670" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">charcoal</text>
-<text x="670" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#383838</text>
-<rect x="800.5" y="10.5" width="119" height="47" rx="4" fill="#000000" stroke="#888888"/>
-<text x="800" y="76" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">black</text>
-<text x="800" y="92" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#000000</text>
-<text x="16" y="134" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">Red</text>
-<rect x="150.5" y="106.5" width="119" height="47" rx="4" fill="#f3685e" stroke="#888888"/>
-<text x="150" y="172" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">pale-red</text>
-<text x="150" y="188" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f3685e</text>
-<rect x="280.5" y="106.5" width="119" height="47" rx="4" fill="#f04438" stroke="#888888"/>
-<text x="280" y="172" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">light-red</text>
-<text x="280" y="188" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f04438</text>
-<rect x="410.5" y="106.5" width="119" height="47" rx="4" fill="#b42318" stroke="#888888"/>
-<text x="410" y="172" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">red</text>
-<text x="410" y="188" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#b42318</text>
-<text x="16" y="230" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">Orange</text>
-<rect x="150.5" y="202.5" width="119" height="47" rx="4" fill="#f28b4b" stroke="#888888"/>
-<text x="150" y="268" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-dot</text>
-<text x="150" y="284" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f28b4b</text>
-<rect x="280.5" y="202.5" width="119" height="47" rx="4" fill="#be510e" stroke="#888888"/>
-<text x="280" y="268" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-dot-dark</text>
-<text x="280" y="284" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#be510e</text>
-<text x="16" y="326" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">Green</text>
-<rect x="150.5" y="298.5" width="119" height="47" rx="4" fill="#7eae2a" stroke="#888888"/>
-<text x="150" y="364" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-green</text>
-<text x="150" y="380" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#7eae2a</text>
-<rect x="280.5" y="298.5" width="119" height="47" rx="4" fill="#58791d" stroke="#888888"/>
-<text x="280" y="364" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-green-dark</text>
-<text x="280" y="380" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#58791d</text>
-<text x="16" y="422" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">Blue</text>
-<rect x="150.5" y="394.5" width="119" height="47" rx="4" fill="#a6d8f5" stroke="#888888"/>
-<text x="150" y="460" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">light-blue</text>
-<text x="150" y="476" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#a6d8f5</text>
-<rect x="280.5" y="394.5" width="119" height="47" rx="4" fill="#0067a6" stroke="#888888"/>
-<text x="280" y="460" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-blue</text>
-<text x="280" y="476" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#0067a6</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1566" viewBox="0 0 940 1566">
+<rect width="940" height="1566" fill="#ffffff"/>
+<text x="16" y="28" font-size="18" font-weight="700" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">The steps</text>
+<text x="150" y="56" font-size="13" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">tint</text>
+<text x="280" y="56" font-size="13" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">light</text>
+<text x="410" y="56" font-size="13" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">soft</text>
+<text x="540" y="56" font-size="13" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">strong</text>
+<text x="670" y="56" font-size="13" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">deep</text>
+<text x="16" y="104" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">red</text>
+<rect x="150.5" y="76.5" width="119" height="47" rx="4" fill="#ffe8e8" stroke="#888888"/>
+<text x="150" y="142" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ffe8e8</text>
+<rect x="280.5" y="76.5" width="119" height="47" rx="4" fill="#ffbebf" stroke="#888888"/>
+<text x="280" y="142" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ffbebf</text>
+<rect x="410.5" y="76.5" width="119" height="47" rx="4" fill="#ff7b84" stroke="#888888"/>
+<text x="410" y="142" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ff7b84</text>
+<rect x="540.5" y="76.5" width="119" height="47" rx="4" fill="#c11911" stroke="#888888"/>
+<text x="540" y="142" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#c11911</text>
+<rect x="670.5" y="76.5" width="119" height="47" rx="4" fill="#7e150e" stroke="#888888"/>
+<text x="670" y="142" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#7e150e</text>
+<text x="16" y="200" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">orange</text>
+<rect x="150.5" y="172.5" width="119" height="47" rx="4" fill="#ffe9de" stroke="#888888"/>
+<text x="150" y="238" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ffe9de</text>
+<rect x="280.5" y="172.5" width="119" height="47" rx="4" fill="#ffc19f" stroke="#888888"/>
+<text x="280" y="238" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ffc19f</text>
+<rect x="410.5" y="172.5" width="119" height="47" rx="4" fill="#f28b4b" stroke="#888888"/>
+<text x="410" y="238" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f28b4b · logo-dot</text>
+<rect x="540.5" y="172.5" width="119" height="47" rx="4" fill="#9e4900" stroke="#888888"/>
+<text x="540" y="238" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#9e4900</text>
+<rect x="670.5" y="172.5" width="119" height="47" rx="4" fill="#66310b" stroke="#888888"/>
+<text x="670" y="238" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#66310b</text>
+<text x="16" y="296" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">yellow</text>
+<rect x="150.5" y="268.5" width="119" height="47" rx="4" fill="#f9efb1" stroke="#888888"/>
+<text x="150" y="334" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f9efb1</text>
+<rect x="280.5" y="268.5" width="119" height="47" rx="4" fill="#f0cd1e" stroke="#888888"/>
+<text x="280" y="334" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f0cd1e</text>
+<rect x="410.5" y="268.5" width="119" height="47" rx="4" fill="#c89f00" stroke="#888888"/>
+<text x="410" y="334" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#c89f00</text>
+<rect x="540.5" y="268.5" width="119" height="47" rx="4" fill="#815a00" stroke="#888888"/>
+<text x="540" y="334" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#815a00</text>
+<rect x="670.5" y="268.5" width="119" height="47" rx="4" fill="#593900" stroke="#888888"/>
+<text x="670" y="334" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#593900</text>
+<text x="16" y="392" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">green</text>
+<rect x="150.5" y="364.5" width="119" height="47" rx="4" fill="#e0f4ca" stroke="#888888"/>
+<text x="150" y="430" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#e0f4ca</text>
+<rect x="280.5" y="364.5" width="119" height="47" rx="4" fill="#b3dc7d" stroke="#888888"/>
+<text x="280" y="430" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#b3dc7d</text>
+<rect x="410.5" y="364.5" width="119" height="47" rx="4" fill="#7eae2a" stroke="#888888"/>
+<text x="410" y="430" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#7eae2a · logo-green</text>
+<rect x="540.5" y="364.5" width="119" height="47" rx="4" fill="#4a6b00" stroke="#888888"/>
+<text x="540" y="430" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#4a6b00</text>
+<rect x="670.5" y="364.5" width="119" height="47" rx="4" fill="#304606" stroke="#888888"/>
+<text x="670" y="430" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#304606</text>
+<text x="16" y="488" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">emerald</text>
+<rect x="150.5" y="460.5" width="119" height="47" rx="4" fill="#cbf8dc" stroke="#888888"/>
+<text x="150" y="526" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#cbf8dc</text>
+<rect x="280.5" y="460.5" width="119" height="47" rx="4" fill="#7ae3a8" stroke="#888888"/>
+<text x="280" y="526" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#7ae3a8</text>
+<rect x="410.5" y="460.5" width="119" height="47" rx="4" fill="#00bb74" stroke="#888888"/>
+<text x="410" y="526" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#00bb74</text>
+<rect x="540.5" y="460.5" width="119" height="47" rx="4" fill="#007043" stroke="#888888"/>
+<text x="540" y="526" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#007043</text>
+<rect x="670.5" y="460.5" width="119" height="47" rx="4" fill="#00492a" stroke="#888888"/>
+<text x="670" y="526" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#00492a</text>
+<text x="16" y="584" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">teal</text>
+<rect x="150.5" y="556.5" width="119" height="47" rx="4" fill="#bef9f2" stroke="#888888"/>
+<text x="150" y="622" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#bef9f2</text>
+<rect x="280.5" y="556.5" width="119" height="47" rx="4" fill="#46e5d7" stroke="#888888"/>
+<text x="280" y="622" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#46e5d7</text>
+<rect x="410.5" y="556.5" width="119" height="47" rx="4" fill="#00b7ac" stroke="#888888"/>
+<text x="410" y="622" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#00b7ac</text>
+<rect x="540.5" y="556.5" width="119" height="47" rx="4" fill="#006d66" stroke="#888888"/>
+<text x="540" y="622" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#006d66</text>
+<rect x="670.5" y="556.5" width="119" height="47" rx="4" fill="#004843" stroke="#888888"/>
+<text x="670" y="622" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#004843</text>
+<text x="16" y="680" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">blue</text>
+<rect x="150.5" y="652.5" width="119" height="47" rx="4" fill="#dff0ff" stroke="#888888"/>
+<text x="150" y="718" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#dff0ff</text>
+<rect x="280.5" y="652.5" width="119" height="47" rx="4" fill="#a3d4ff" stroke="#888888"/>
+<text x="280" y="718" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#a3d4ff</text>
+<rect x="410.5" y="652.5" width="119" height="47" rx="4" fill="#3aaaff" stroke="#888888"/>
+<text x="410" y="718" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#3aaaff</text>
+<rect x="540.5" y="652.5" width="119" height="47" rx="4" fill="#0067a6" stroke="#888888"/>
+<text x="540" y="718" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#0067a6 · logo-blue</text>
+<rect x="670.5" y="652.5" width="119" height="47" rx="4" fill="#06426b" stroke="#888888"/>
+<text x="670" y="718" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#06426b</text>
+<text x="16" y="776" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">violet</text>
+<rect x="150.5" y="748.5" width="119" height="47" rx="4" fill="#f2eaff" stroke="#888888"/>
+<text x="150" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f2eaff</text>
+<rect x="280.5" y="748.5" width="119" height="47" rx="4" fill="#dbc5ff" stroke="#888888"/>
+<text x="280" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#dbc5ff</text>
+<rect x="410.5" y="748.5" width="119" height="47" rx="4" fill="#bd8dff" stroke="#888888"/>
+<text x="410" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#bd8dff</text>
+<rect x="540.5" y="748.5" width="119" height="47" rx="4" fill="#572b87" stroke="#888888"/>
+<text x="540" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#572b87 · vfl-violet</text>
+<rect x="670.5" y="748.5" width="119" height="47" rx="4" fill="#372053" stroke="#888888"/>
+<text x="670" y="814" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#372053</text>
+<text x="16" y="872" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">magenta</text>
+<rect x="150.5" y="844.5" width="119" height="47" rx="4" fill="#ffe7f4" stroke="#888888"/>
+<text x="150" y="910" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ffe7f4</text>
+<rect x="280.5" y="844.5" width="119" height="47" rx="4" fill="#ffbae1" stroke="#888888"/>
+<text x="280" y="910" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ffbae1</text>
+<rect x="410.5" y="844.5" width="119" height="47" rx="4" fill="#f37ac4" stroke="#888888"/>
+<text x="410" y="910" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f37ac4</text>
+<rect x="540.5" y="844.5" width="119" height="47" rx="4" fill="#a3377d" stroke="#888888"/>
+<text x="540" y="910" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#a3377d</text>
+<rect x="670.5" y="844.5" width="119" height="47" rx="4" fill="#632c4e" stroke="#888888"/>
+<text x="670" y="910" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#632c4e</text>
+<text x="16" y="968" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">grey</text>
+<rect x="150.5" y="940.5" width="119" height="47" rx="4" fill="#ededed" stroke="#888888"/>
+<text x="150" y="1006" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ededed</text>
+<rect x="280.5" y="940.5" width="119" height="47" rx="4" fill="#cecece" stroke="#888888"/>
+<text x="280" y="1006" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#cecece</text>
+<rect x="410.5" y="940.5" width="119" height="47" rx="4" fill="#a4a4a4" stroke="#888888"/>
+<text x="410" y="1006" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#a4a4a4</text>
+<rect x="540.5" y="940.5" width="119" height="47" rx="4" fill="#616161" stroke="#888888"/>
+<text x="540" y="1006" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#616161</text>
+<rect x="670.5" y="940.5" width="119" height="47" rx="4" fill="#3f3f3f" stroke="#888888"/>
+<text x="670" y="1006" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#3f3f3f</text>
+<text x="16" y="1064" font-size="18" font-weight="700" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">Today’s names</text>
+<text x="16" y="1104" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">White and greys</text>
+<rect x="150.5" y="1076.5" width="119" height="47" rx="4" fill="#ffffff" stroke="#888888"/>
+<text x="150" y="1142" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">white</text>
+<text x="150" y="1158" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#ffffff</text>
+<rect x="280.5" y="1076.5" width="119" height="47" rx="4" fill="#f2f2f2" stroke="#888888"/>
+<text x="280" y="1142" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">light-grey</text>
+<text x="280" y="1158" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f2f2f2</text>
+<rect x="410.5" y="1076.5" width="119" height="47" rx="4" fill="#a9a9a9" stroke="#888888"/>
+<text x="410" y="1142" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">mid-grey</text>
+<text x="410" y="1158" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#a9a9a9</text>
+<rect x="540.5" y="1076.5" width="119" height="47" rx="4" fill="#656565" stroke="#888888"/>
+<text x="540" y="1142" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">grey</text>
+<text x="540" y="1158" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#656565</text>
+<rect x="670.5" y="1076.5" width="119" height="47" rx="4" fill="#383838" stroke="#888888"/>
+<text x="670" y="1142" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">charcoal</text>
+<text x="670" y="1158" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#383838</text>
+<rect x="800.5" y="1076.5" width="119" height="47" rx="4" fill="#000000" stroke="#888888"/>
+<text x="800" y="1142" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">black</text>
+<text x="800" y="1158" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#000000</text>
+<text x="16" y="1200" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">Red</text>
+<rect x="150.5" y="1172.5" width="119" height="47" rx="4" fill="#f3685e" stroke="#888888"/>
+<text x="150" y="1238" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">pale-red</text>
+<text x="150" y="1254" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f3685e</text>
+<rect x="280.5" y="1172.5" width="119" height="47" rx="4" fill="#f04438" stroke="#888888"/>
+<text x="280" y="1238" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">light-red</text>
+<text x="280" y="1254" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f04438</text>
+<rect x="410.5" y="1172.5" width="119" height="47" rx="4" fill="#b42318" stroke="#888888"/>
+<text x="410" y="1238" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">red</text>
+<text x="410" y="1254" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#b42318</text>
+<text x="16" y="1296" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">Orange</text>
+<rect x="150.5" y="1268.5" width="119" height="47" rx="4" fill="#f28b4b" stroke="#888888"/>
+<text x="150" y="1334" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-dot</text>
+<text x="150" y="1350" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#f28b4b</text>
+<rect x="280.5" y="1268.5" width="119" height="47" rx="4" fill="#be510e" stroke="#888888"/>
+<text x="280" y="1334" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-dot-dark</text>
+<text x="280" y="1350" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#be510e</text>
+<text x="16" y="1392" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">Green</text>
+<rect x="150.5" y="1364.5" width="119" height="47" rx="4" fill="#7eae2a" stroke="#888888"/>
+<text x="150" y="1430" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-green</text>
+<text x="150" y="1446" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#7eae2a</text>
+<rect x="280.5" y="1364.5" width="119" height="47" rx="4" fill="#58791d" stroke="#888888"/>
+<text x="280" y="1430" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-green-dark</text>
+<text x="280" y="1446" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#58791d</text>
+<text x="16" y="1488" font-size="15" font-weight="600" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">Blue</text>
+<rect x="150.5" y="1460.5" width="119" height="47" rx="4" fill="#a6d8f5" stroke="#888888"/>
+<text x="150" y="1526" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">light-blue</text>
+<text x="150" y="1542" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#a6d8f5</text>
+<rect x="280.5" y="1460.5" width="119" height="47" rx="4" fill="#0067a6" stroke="#888888"/>
+<text x="280" y="1526" font-size="13" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">logo-blue</text>
+<text x="280" y="1542" font-size="12" font-family="Inter Tight, Helvetica, Arial, sans-serif" fill="#000000">#0067a6</text>
 </svg>

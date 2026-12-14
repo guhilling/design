@@ -3,7 +3,7 @@
 The colours, themes and faces that [hilling.it](https://github.com/guhilling/hilling-it-website)
 and [TaskFest](https://github.com/guhilling/ai-assisted-todolist) share.
 
-- [The palette](palette/README.md): every colour, what it is for, and its contrast.
+- [The palette](palette/README.md): every colour, as steps of a hue, what it is for, and its contrast.
 - [The themes](themes/README.md): the roles a site colours with, and the colour each takes in each
   theme.
 - [Architecture](doc/architecture.md): palette, roles and themes, and the contrast check (epic
