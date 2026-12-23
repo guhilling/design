@@ -6,11 +6,17 @@
   --layout-card: 24rem;
 }
 
-/* The page, or a part of it: as wide as the room it has. */
+/* The page's main part. A block fills its parent by itself, less its margins; as a flex or grid item it may also get
+   narrower than a table in it, so that the table scrolls and not the page. */
 :where(.layout-page) {
   box-sizing: border-box;
-  inline-size: 100%;
+  flex: 1 1 0%;
+  min-inline-size: 0;
   padding-inline: var(--layout-gutter);
+  overflow-wrap: break-word;
+}
+:where(.layout-page pre) {
+  overflow-x: auto;
 }
 
 /* Running text among wide things: its paragraphs, lists and headings stop, its tables do not. */
@@ -26,13 +32,16 @@
 :where(.layout-table > table) {
   inline-size: 100%;
 }
-:where(.layout-table code, .layout-table a) {
-  overflow-wrap: anywhere; /* a long path or address must not make a column wide */
+/* A cell with long paths or addresses: they break, so that the column can be narrow, but not letter by letter. */
+:where(.layout-break) {
+  min-inline-size: 12rem;
+  overflow-wrap: anywhere;
 }
 
 /* Cards: as many columns as fit. */
 :where(.layout-cards) {
   display: grid;
+  max-inline-size: none; /* also as a list in .layout-text */
   gap: var(--layout-gutter);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--layout-card)), 1fr));
 }

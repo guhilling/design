@@ -7,16 +7,17 @@ How wide a page is, for every site and every generated HTML page (reports, docum
 - **Only running text has one**, `--layout-text` (46rem), because long lines are hard to read.
 - **A table never scrolls sideways while the window has room for it.** It takes the whole width; if
   even that is too little, the table scrolls, never the page.
-- A column has no fixed or least width that a narrow window cannot give it, and a long path or
-  address in it may break.
+- A column that holds long paths or addresses lets them break, so that one of them does not make the
+  whole table scroll.
 
-[`layout.css`](layout.css) does this, with four classes:
+[`layout.css`](layout.css) does this, with five classes:
 
 | Class | On | Does |
 | --- | --- | --- |
-| `layout-page` | the page's main part | takes the whole width, with a gutter |
+| `layout-page` | the page's main part, also beside a sidebar | fills the room it has, with a gutter; long words and wide code never widen the page |
 | `layout-text` | the parent of paragraphs, headings and lists | limits those, its direct children, and nothing else in it |
 | `layout-table` | a `div` around a `table` | the table takes the whole width |
+| `layout-break` | a cell (`td`) that holds long paths or addresses | they may break, so the column can be narrow |
 | `layout-cards` | the parent of cards | as many columns as fit, each at least `--layout-card` wide |
 
 ```html

@@ -13,7 +13,7 @@ class LayoutTest(unittest.TestCase):
         limited = {}
         for selector, body in RULES:
             for value in re.findall(r"max-(?:inline-size|width):\s*([^;]+);", body):
-                if value != "100%":
+                if value not in ("100%", "none"):
                     limited[selector.split(">")[0].strip()] = value
         self.assertEqual(limited, {":where(.layout-text)": "var(--layout-text)"})
 
