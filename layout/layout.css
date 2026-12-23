@@ -1,0 +1,38 @@
+/* The layout follows the window; only running text has a greatest width. layout/README.md says how to use it.
+   Every selector is in :where(), so a site's own rule wins, whatever the order of the stylesheets. */
+:where(:root) {
+  --layout-text: 46rem; /* the longest line that is still easy to read */
+  --layout-gutter: clamp(1rem, 3vw, 2.5rem);
+  --layout-card: 24rem;
+}
+
+/* The page, or a part of it: as wide as the room it has. */
+:where(.layout-page) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-inline: var(--layout-gutter);
+}
+
+/* Running text among wide things: its paragraphs, lists and headings stop, its tables do not. */
+:where(.layout-text) > :where(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6) {
+  max-inline-size: var(--layout-text);
+}
+
+/* Around a table: the table takes the whole width, and scrolls by itself only if even that is too little. */
+:where(.layout-table) {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+:where(.layout-table > table) {
+  inline-size: 100%;
+}
+:where(.layout-table code, .layout-table a) {
+  overflow-wrap: anywhere; /* a long path or address must not make a column wide */
+}
+
+/* Cards: as many columns as fit. */
+:where(.layout-cards) {
+  display: grid;
+  gap: var(--layout-gutter);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--layout-card)), 1fr));
+}

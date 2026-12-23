@@ -11,7 +11,7 @@ this repository, and wins where the two differ.
 
 ## About this project
 
-The colours, themes and faces that hilling.it
+The colours, themes, layout and faces that hilling.it
 ([hilling-it-website](https://github.com/guhilling/hilling-it-website)) and TaskFest
 ([ai-assisted-todolist](https://github.com/guhilling/ai-assisted-todolist)) share. The palette
 moved here from `conventions/palette` on 2026-12-11, with its history; the `(#n)` in those older

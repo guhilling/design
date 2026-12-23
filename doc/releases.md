@@ -29,6 +29,7 @@ builds on install; `test_package.py` holds both.
 | `@guhilling/design/palette.json` | the same as data, for generators such as hilling.it's backdrops: today's names, then the steps |
 | `@guhilling/design/themes.css` | the roles of every theme, `--color-<role>`, light and dark ([themes/README.md](../themes/README.md)) |
 | `@guhilling/design/themes.json` | the same as data, each role with its value, for generators such as hilling.it's backdrops |
+| `@guhilling/design/layout.css` | the page follows the window, only running text has a greatest width ([layout/README.md](../layout/README.md)) |
 
 | Tag | What came |
 | --- | --- |
@@ -40,3 +41,4 @@ builds on install; `test_package.py` holds both.
 | v0.6.0 | the palette's steps: nine hues and the greys, five steps each, `<hue>-<step>` (#10) |
 | v0.7.0 | the themes `sea`, `wood`, `vfl` (#11), `christmas` (#12) and `high-contrast`, also a mode for `data-contrast="more"`, held to WCAG AAA (#23) |
 | v0.8.0 | the VfL's second violet: `violet-strong` is the light one, `violet-deep` the dark one; the roles `band-stripe` and `band-line`, and `vfl`'s striped band |
+| v0.9.0 | `layout.css`: the page follows the window, only running text has a greatest width |
