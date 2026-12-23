@@ -1,7 +1,7 @@
 {
   "name": "@guhilling/design",
-  "version": "0.8.0",
-  "description": "Colours, themes and faces shared by hilling.it and TaskFest",
+  "version": "0.9.0",
+  "description": "Colours, themes, layout and faces shared by hilling.it and TaskFest",
   "private": true,
   "license": "Apache-2.0",
   "repository": {
@@ -9,12 +9,14 @@
     "url": "git+https://github.com/guhilling/design.git"
   },
   "files": [
+    "layout/layout.css",
     "palette/palette.css",
     "palette/palette.json",
     "themes/themes.css",
     "themes/themes.json"
   ],
   "exports": {
+    "./layout.css": "./layout/layout.css",
     "./palette.css": "./palette/palette.css",
     "./palette.json": "./palette/palette.json",
     "./themes.css": "./themes/themes.css",

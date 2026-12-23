@@ -25,6 +25,14 @@ jobs:
       - name: themes.css and the tables are current, hilling is what hilling.it shows, every pair meets its floor
         run: python3 -m unittest discover -s themes -p 'test_*.py' -v
 
+  layout:
+    name: layout
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Only running text has a greatest width, and a site's own rule wins
+        run: python3 -m unittest discover -s layout -p 'test_*.py' -v
+
   package:
     name: package
     runs-on: ubuntu-26.04
